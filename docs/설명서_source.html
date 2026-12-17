@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>인계하는 비서 (Handover Ops Agent) — 10쪽 설명서 · 팀 서프스트래티지</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "Liberation Sans", sans-serif;
+    color: #1a1f2b;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+    word-break: keep-all;
+  }
+  :root {
+    --ink: #1a1f2b;
+    --muted: #5d6675;
+    --line: #d9dee6;
+    --accent: #1f5fd6;
+    --accent-soft: #eef3fd;
+    --panel: #f6f8fb;
+    --warn: #a84a10;
+    --warn-soft: #fdf4ec;
+    --ok: #1c6b4a;
+    --ok-soft: #eef7f2;
+  }
+
+  /* ---------- page shell ---------- */
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 16mm 13mm 16mm;
+    overflow: hidden;
+    background: #fff;
+    break-after: page;
+    page-break-after: always;
+    font-size: calc(11.6pt * var(--fs, 1));
+    line-height: 1.62;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+
+  .ph {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2.2mm;
+    font-size: 0.72em; color: var(--muted); letter-spacing: 0.02em;
+  }
+  .ph .ph-l b { color: var(--ink); font-weight: 600; }
+  .ph .ph-r { font-variant-numeric: tabular-nums; }
+  .ph .ph-r b { color: var(--accent); font-weight: 700; }
+
+  .page-body {
+    height: calc(297mm - 15mm - 13mm - 12mm - 8mm);
+    overflow: hidden;
+    padding-top: 5.5mm;
+  }
+
+  .pf {
+    position: absolute; left: 16mm; right: 16mm; bottom: 7mm;
+    display: flex; justify-content: space-between;
+    font-size: 0.68em; color: #8b93a1;
+    border-top: 1px solid var(--line); padding-top: 1.8mm;
+  }
+
+  /* ---------- headings ---------- */
+  h2.sec {
+    font-size: 1.62em; line-height: 1.24; font-weight: 700; margin: 0 0 1.2mm 0;
+    letter-spacing: -0.015em;
+  }
+  h2.sec .num {
+    display: inline-block; min-width: 1.6em; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .sec-sub { color: var(--muted); font-size: 0.92em; margin: 0 0 4.5mm 0; }
+  h3 {
+    font-size: 1.02em; font-weight: 700; margin: 4.2mm 0 1.6mm 0;
+    padding-left: 2.6mm; border-left: 2.4px solid var(--accent); line-height: 1.3;
+  }
+  h3:first-child { margin-top: 0; }
+  p { margin: 0 0 2.2mm 0; }
+  .muted { color: var(--muted); }
+  b, strong { font-weight: 700; }
+  em { font-style: normal; background: linear-gradient(transparent 62%, #ffe9a8 62%); }
+
+  /* ---------- tables ---------- */
+  table.tbl { width: 100%; border-collapse: collapse; margin: 0 0 2.4mm 0; font-size: 0.9em; }
+  table.tbl th {
+    background: var(--accent-soft); color: #123a78; font-weight: 700;
+    text-align: left; padding: 1.5mm 2.2mm; border-bottom: 1px solid #c9d8f4;
+    white-space: nowrap;
+  }
+  table.tbl td { padding: 1.35mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.tbl tr:last-child td { border-bottom: 1px solid var(--line); }
+  table.tbl td.c, table.tbl th.c { text-align: center; }
+  table.tbl.compact td, table.tbl.compact th { padding: 1.05mm 2mm; }
+  .num-cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mono { font-family: "Liberation Mono", "Pretendard", monospace; font-size: 0.88em; }
+
+  /* ---------- blocks ---------- */
+  .box { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 3.4mm; background: var(--panel); margin: 0 0 2.6mm 0; }
+  .box.def { background: #fbfcfe; border-left: 3px solid var(--accent); }
+  .box.note { background: var(--warn-soft); border-color: #f0dcc8; }
+  .box.ok { background: var(--ok-soft); border-color: #cfe6db; }
+  .box p:last-child { margin-bottom: 0; }
+  .box-title { font-size: 0.78em; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 1.2mm; text-transform: uppercase; }
+  pre.code {
+    font-family: "Liberation Mono", "Pretendard", monospace;
+    font-size: 0.82em; line-height: 1.5;
+    background: #f4f6f9; border-left: 2.4px solid #b9c2d0; border-radius: 1mm;
+    padding: 2.4mm 3mm; margin: 0 0 2.4mm 0; white-space: pre-wrap; color: #22303f;
+  }
+  ul.tight, ol.tight { margin: 0 0 2.2mm 0; padding-left: 4.6mm; }
+  ul.tight li, ol.tight li { margin-bottom: 0.9mm; }
+  .badge {
+    display: inline-block; font-size: 0.8em; padding: 0.15mm 2mm; border-radius: 99px;
+    border: 1px solid #c9d8f4; background: #fff; color: #123a78; margin: 0 1mm 1mm 0;
+    font-family: "Noto Sans Mono CJK KR", monospace;
+  }
+  .kpi-row { display: flex; gap: 3mm; margin: 0 0 3mm 0; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; background: #fff; }
+  .kpi .k { font-size: 1.5em; font-weight: 700; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .l { font-size: 0.78em; color: var(--muted); margin-top: 0.8mm; }
+
+  /* ---------- cover ---------- */
+  .cover { padding: 0; }
+  .cover-band {
+    background: #101725; color: #fff; padding: 22mm 16mm 12mm 16mm; position: relative;
+  }
+  .cover-band .eyebrow { font-size: 0.8em; letter-spacing: 0.1em; color: #9fb3d4; text-transform: uppercase; }
+  .cover-band h1 { font-size: 3.05em; line-height: 1.1; margin: 4mm 0 1.5mm 0; letter-spacing: -0.02em; font-weight: 800; }
+  .cover-band .en { font-size: 1.06em; color: #c8d6ee; letter-spacing: 0.02em; }
+  .cover-band .lead { font-size: 0.98em; color: #e6ecf6; margin: 7mm 0 0 0; }
+  .cover-band .lead b { color: #ffd978; }
+  .cover-mark { position: absolute; right: 16mm; top: 21mm; text-align: right; font-size: 0.72em; color: #8fa4c6; line-height: 1.7; }
+  .cover-body { padding: 7mm 16mm 0 16mm; }
+  .cover-foot { position: absolute; left: 16mm; right: 16mm; bottom: 11mm; font-size: 0.7em; color: #8b93a1; border-top: 1px solid var(--line); padding-top: 2mm; }
+  .steps { display: flex; gap: 3mm; margin: 0 0 4mm 0; }
+  .step { flex: 1; border-top: 3px solid var(--accent); background: var(--panel); padding: 3mm 3.2mm; border-radius: 0 0 2mm 2mm; }
+  .step .sn { font-size: 0.76em; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+  .step .st { font-weight: 700; margin: 0.6mm 0 1.2mm 0; font-size: 1em; }
+  .step p { font-size: 0.86em; color: #38414f; margin: 0; line-height: 1.55; }
+
+  /* ---------- flow diagram ---------- */
+  .flow { display: flex; align-items: stretch; gap: 0.8mm; margin: 0 0 2mm 0; }
+  .node {
+    flex: 1; border: 1px solid #c9d3e2; border-top: 2.6px solid var(--accent);
+    border-radius: 1.4mm; padding: 1.8mm 0.6mm; text-align: center; background: #fff;
+  }
+  .node .nid { display: block; font-size: 0.62em; font-weight: 700; letter-spacing: 0.01em; color: #123a78; font-family: "Noto Sans Mono CJK KR", monospace; }
+  .node .nk { display: block; font-size: 0.64em; color: var(--muted); margin-top: 0.5mm; }
+  .arw { display: flex; align-items: center; color: #aab4c4; font-size: 0.8em; }
+  .branches { display: flex; gap: 2mm; margin: 1.4mm 0 3mm 0; }
+  .br { flex: 1; border: 1px dashed #c9d3e2; border-radius: 1.4mm; padding: 1.8mm 2.2mm; font-size: 0.76em; background: #fcfdff; }
+  .br b { display: block; font-size: 1.05em; margin-bottom: 0.5mm; }
+  .br .to { color: var(--muted); }
+  .br.silent b { color: #455064; }
+  .br.hold b { color: var(--warn); }
+  .br.defer b { color: #7a5a12; }
+  .br.gate b { color: var(--accent); }
+
+  /* ---------- two column ---------- */
+  .cols2 { display: flex; gap: 4mm; align-items: flex-start; }
+  .cols2 > div { flex: 1; }
+  .vs { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+  .vs .vs-head { padding: 2mm 2.6mm; font-weight: 700; font-size: 0.9em; }
+  .vs.night .vs-head { background: #eef1f7; color: #2a3550; }
+  .vs.day .vs-head { background: var(--accent-soft); color: #123a78; }
+  .vs .vs-body { padding: 2.4mm 2.6mm; font-size: 0.86em; }
+  .vs .verdict { font-weight: 700; font-size: 1.15em; }
+
+  .tagline { color: var(--muted); font-size: 0.84em; }
+  .foot-note { font-size: 0.76em; color: var(--muted); line-height: 1.55; }
+  hr.sep { border: 0; border-top: 1px solid var(--line); margin: 3mm 0; }
+
+  /* 목차(표지) */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; row-gap: 1.3mm; font-size: 0.88em; }
+  .toc div { border-bottom: 1px dotted #dfe4ec; padding-bottom: 1.1mm; }
+  .toc .tn { color: var(--accent); font-weight: 700; margin-right: 2.6mm; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- ============================== 1 ============================== -->
+<section class="page cover">
+  <div class="cover-band">
+    <div class="eyebrow">2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</div>
+    <h1>인계하는 비서</h1>
+    <div class="en">Handover Ops Agent</div>
+    <p class="lead">교대근무하는 1인 사업자의 <b>야간 운영</b>을 이어받는 퍼스널 에이전트</p>
+    <div class="cover-mark">LangGraph 상태 머신<br>+ Deep Agents 조사</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">9</div><div class="l">상태 머신 노드</div></div>
+      <div class="kpi"><div class="k">5</div><div class="l">조사 읽기 도구</div></div>
+      <div class="kpi"><div class="k">9</div><div class="l">실행 기록(시나리오)</div></div>
+      <div class="kpi"><div class="k">13</div><div class="l">오프라인 시험</div></div>
+    </div>
+
+    <div class="box def">
+      <div class="box-title">한 줄 정의</div>
+      <p>사용자가 일하거나 자는 동안 생긴 운영 사건을 <b>알아채고, 원인까지 확인해, 다음 단계를 준비해 두는</b> 에이전트.
+      확신이 없으면 아무것도 하지 않고, 바깥에 영향을 주는 일만 승인을 받는다.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="sn">01</div>
+        <div class="st">알아챈다</div>
+        <p>이벤트가 들어오면 같은 사건인지, 이미 해결된 건지 먼저 따진다.</p>
+      </div>
+      <div class="step">
+        <div class="sn">02</div>
+        <div class="st">확인한다</div>
+        <p>로그·웹훅 이력·최근 커밋·메일·런북을 직접 읽어 원인을 좁힌다.</p>
+      </div>
+      <div class="step">
+        <div class="sn">03</div>
+        <div class="st">준비해 둔다</div>
+        <p>회신 초안과 재전송·롤백 명령을 만들어 두고, 승인 1탭 뒤에만 실행한다.</p>
+      </div>
+    </div>
+
+    <h3>누구를 위한 것인가</h3>
+    <table class="tbl compact">
+      <tr><th style="width:22mm">항목</th><th>내용</th></tr>
+      <tr><td>사용자</td><td>본업이 <b>3조2교대</b>(주 07–15 / 중 15–23 / 야 23–07)인 1인 사업자</td></tr>
+      <tr><td>하는 일</td><td>한국어 시장분석 유료 구독 서비스를 혼자 운영(<span class="mono">marketsurfer.co.kr</span>, 상호 서프스트래티지)</td></tr>
+      <tr><td>목표</td><td>고객이 기다리는 시간 0</td></tr>
+      <tr><td>선호</td><td>야간에는 <b>진짜 급한 것만</b> 알림</td></tr>
+      <tr><td>이력</td><td>실제로 겪은 유형 — 결제 웹훅 누락, 야간 배포 장애, 예약 작업 실패, 문의 적체</td></tr>
+    </table>
+
+    <h3 style="margin-top:4.6mm">이 문서의 구성</h3>
+    <div class="toc">
+      <div><span class="tn">01</span>작품과 사용자</div>
+      <div><span class="tn">06</span>Deep Agents와 기존 자산의 경계</div>
+      <div><span class="tn">02</span>해결하는 문제 — 사용 전과 후</div>
+      <div><span class="tn">07</span>실행 기록 9건</div>
+      <div><span class="tn">03</span>전체 구조 — 9단계</div>
+      <div><span class="tn">08</span>데이터와 비식별</div>
+      <div><span class="tn">04</span>판단 ① 개입하지 않는 쪽</div>
+      <div><span class="tn">09</span>개인화 — 교대별 임계값</div>
+      <div><span class="tn">05</span>판단 ② GATE와 근거 게이트</div>
+      <div><span class="tn">10</span>실패 처리·지표·한계·재현</div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    운영자는 유사투자자문업자이며 투자자문업자가 아니다. 이 에이전트는 회원 문의·운영 사건을 다루는 도구이고, 개별 종목 매수·매도 판단이나 개인 상담을 하지 않는다.
+    (근거: 2026-11-09 금융감독원 유사투자자문업 신고 수리) · 문서·화면의 데이터는 전부 모의 데이터이며 외부 발송은 없다.
+  </div>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">02 · 해결하는 문제</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">02</span>해결하는 문제 — 사용 전과 후</h2>
+    <p class="sec-sub">사건 유형은 실제 운영에서 왔고, 재현은 같은 모양의 모의 입력으로 한다.</p>
+
+    <h3>사건 유형 · 결제 웹훅 누락</h3>
+    <p>결제는 정상 승인됐는데 구독 활성화 웹훅이 게이트웨이 504로 두 번 실패하고 재시도가 소진된다.
+    사용자는 화면을 볼 수 없는 시간대라 그 사실을 모른다. 회원은 구독이 켜지지 않은 채로 기다리다가 문의를 보낸다.
+    이 유형은 실제 운영에서 반복적으로 나왔고, 실행 기록 <span class="mono">s01·s06·s07</span>이 이 유형이다.</p>
+
+    <div class="flow" style="margin-bottom:1.4mm">
+      <div class="node" style="flex:0 0 30mm"><span class="nid">23:40</span><span class="nk">결제 승인</span></div>
+      <div class="arw">›</div>
+      <div class="node" style="flex:1"><span class="nid">23:40</span><span class="nk">웹훅 504 · 2회 실패</span></div>
+      <div class="arw">›</div>
+      <div class="node" style="flex:1"><span class="nid">23:40</span><span class="nk">재시도 소진</span></div>
+      <div class="arw">›</div>
+      <div class="node" style="flex:1.2"><span class="nid">07:00</span><span class="nk">근무 종료 — 그때 처음 확인</span></div>
+    </div>
+    <p class="tagline">화면을 볼 수 없는 8시간. 회원은 그동안 계속 기다린다.</p>
+
+    <div class="cols2" style="margin-top:4mm">
+      <div>
+        <h3 style="border-left-color:#aab4c4">사용 전 · 사람이 전부 한다</h3>
+        <ol class="tight">
+          <li>근무를 마치고 폰을 열어야 사건을 처음 본다.</li>
+          <li>로그를 뒤져 원인을 찾고, 웹훅 이력을 열어 실패 횟수를 세고, 최근 배포 커밋을 본다.</li>
+          <li>회원에게 보낼 문장을 그 자리에서 새로 쓴다.</li>
+          <li>재전송은 손으로 한다. 그 사이 회원은 계속 기다린다.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>사용 후 · 재현 기록 s01</h3>
+        <ol class="tight">
+          <li>TRIAGE가 같은 사건이 열려 있는지 본다. 없으면 신규 등록.</li>
+          <li>Deep Agents가 읽기 도구 4회를 호출해 <b>504 2회·재시도 소진·재시도 5→2회로 줄인 커밋</b>을 확인. confidence 0.86.</li>
+          <li>VALIDATE가 주장마다 근거 호출 id를 확인. 근거 4건(<span class="mono">call-001~004</span>)·검증된 주장 2건 통과.</li>
+          <li>DRAFT가 회원 회신 초안을 만든다.</li>
+          <li>GATE가 심각도 53 &gt; 주간 임계값 40을 보고 승인 카드로 올린다.</li>
+          <li>사용자 승인 1탭 → 재전송 실행 → 기록.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:3.4mm">
+      <div class="box-title">DRAFT가 만든 회신 초안 · s01 실제 출력</div>
+      <p style="margin-bottom:1.2mm">안녕하세요, 문의하신 주문 MS-2412-0041 건 확인했습니다.</p>
+      <p style="margin-bottom:1.2mm">결제는 정상 승인되었고, 구독 활성화 알림(웹훅)이 일시적으로 전달되지 않았습니다.
+      해당 건만 다시 전송해 구독을 활성화하겠습니다. 완료되면 바로 다시 안내드리겠습니다.</p>
+      <p style="margin-bottom:0"><span class="tagline">불편을 드려 죄송합니다. — 서프스트래티지 운영 · 위험도 external · 짝이 되는 실행: </span><span class="mono" style="font-size:0.86em">POST /internal/webhooks/replay {'order_id': 'MS-2412-0041'}</span></p>
+    </div>
+
+    <div class="box note">
+      <div class="box-title">명시</div>
+      <p>실행 기록의 데이터는 전부 모의 데이터다. 사건 유형과 판단 규칙은 실제 운영에서 가져왔고, 재현은 같은 모양의 모의 입력으로 한다.
+      위의 “사용 후”는 <b>실측 시간 단축이 아니라 재현 실행 결과</b>다. 실제 적용 여부는 10쪽 한계에 적었다.</p>
+    </div>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>2 / 10</span></footer>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">03 · 전체 구조</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">03</span>전체 구조 — 판단은 코드가, 조사는 Deep Agents가</h2>
+    <p class="sec-sub"><span class="mono">handover_ops/graph.py</span> 의 <span class="mono">StateGraph</span> 노드 9개. 상태는 하나의 <span class="mono">HandoverState</span> 로 흐르고, 단계마다 <span class="mono">trace</span> 가 한 줄씩 쌓여 <span class="mono">runs/&lt;run&gt;.json</span> 에 남는다.</p>
+
+    <div class="flow">
+      <div class="node"><span class="nid">INGEST</span><span class="nk">수신</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">TRIAGE</span><span class="nk">중복 판정</span></div>
+      <div class="arw">›</div>
+      <div class="node" style="border-top-color:#7c4ddb"><span class="nid">INVESTIGATE</span><span class="nk">Deep Agents</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">VALIDATE</span><span class="nk">근거 검사</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">DRAFT</span><span class="nk">결과물 1개</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">GATE</span><span class="nk">개입 결정</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">APPROVAL</span><span class="nk">interrupt</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">ACT</span><span class="nk">승인분 실행</span></div>
+      <div class="arw">›</div>
+      <div class="node"><span class="nid">RECORD</span><span class="nk">기록</span></div>
+    </div>
+
+    <div class="branches">
+      <div class="br silent"><b>침묵 → RECORD</b>중복·이미 해결·최근 알림<span class="to"> · 조사도 시작하지 않음</span></div>
+      <div class="br hold"><b>보류 + 질문 → RECORD</b>근거 부족·confidence &lt; 0.6<span class="to"> · 실행 없음</span></div>
+      <div class="br defer"><b>인계 브리핑 이월</b>모아둠 기준 ≤ 심각도 &lt; 임계값</div>
+      <div class="br gate"><b>승인 카드 · 거절</b>외부 영향 행동 / 응답 없으면 실행 없음</div>
+    </div>
+
+    <table class="tbl compact">
+      <tr><th style="width:26mm">단계</th><th>하는 일</th><th style="width:46mm">구현</th></tr>
+      <tr><td><b>INGEST</b></td><td>이벤트 1건 수신, 지금 교대의 임계값·채널·인계 시각 결정</td><td class="mono">graph.ingest, profiles.shift_at</td></tr>
+      <tr><td><b>TRIAGE</b></td><td>열린 사건 / 해결된 사건 / 최근 알림 억제 구간 확인</td><td class="mono">graph.triage</td></tr>
+      <tr><td><b>INVESTIGATE</b></td><td><b>Deep Agents 하위 에이전트가 읽기 도구 5종으로 원문 확인</b></td><td class="mono">investigation.investigate</td></tr>
+      <tr><td><b>VALIDATE</b></td><td>주장마다 근거(도구 호출 id)가 있는지 검사. 없으면 보류</td><td class="mono">graph.validate_node</td></tr>
+      <tr><td><b>DRAFT</b></td><td>바로 쓸 수 있는 결과물 1개 생성</td><td class="mono">drafts.build_draft</td></tr>
+      <tr><td><b>GATE</b></td><td>심각도 × 교대 임계값 × 외부 영향 여부로 개입 결정</td><td class="mono">gate.decide</td></tr>
+      <tr><td><b>APPROVAL</b></td><td><span class="mono">interrupt()</span> 로 사람 응답을 기다린다(승인 카드)</td><td class="mono">graph.approval_node</td></tr>
+      <tr><td><b>ACT</b></td><td>승인된 행동만 실행(모의 outbox)</td><td class="mono">graph.act_node</td></tr>
+      <tr><td><b>RECORD</b></td><td>입력·근거·도구 호출·판단·행동을 JSON 으로 기록</td><td class="mono">recorder.Recorder</td></tr>
+    </table>
+
+    <h3>실행 1건이 남기는 기록 · s01 trace 발췌</h3>
+    <pre class="code">INGEST      수신 · payments-webhook · order_id=MS-2412-0041 · 주간(임계값 40)
+TRIAGE      new — INC-0001 신규 사건
+INVESTIGATE deep-agents · 도구 4회(call-001~004) · confidence 0.86
+VALIDATE    ok — 근거 4건 · 검증된 주장 2건
+DRAFT       customer_reply · risk=external
+GATE        approval — 심각도 53 ≥ 임계값 40 · 외부 영향 행동(webhook_replay)
+APPROVAL    사용자 응답: approve
+ACT         webhook_replay 실행 → outbox:s01-e01-webhook_replay-MS-2412-0041.json
+RECORD      acted</pre>
+
+    <p style="margin-top:3mm"><b>HandoverState</b> 하나에 <span class="mono">event · shift · incident · triage · investigation · validation · draft · gate · approval · action · trace</span> 가
+    단계마다 쌓이고, RECORD 단계에서 이 상태가 그대로 <span class="mono">runs/&lt;run&gt;.json</span> 이 된다.
+    그래서 “왜 그때 그렇게 판단했나”를 나중에 그 파일 하나로 되짚을 수 있다.</p>
+
+    <div class="box ok">
+      <p>Deep Agents는 이 흐름에서 <b>INVESTIGATE 한 단계</b>를 통째로 맡는다. 나머지 단계는 모델이 아니라 코드가 판단한다.
+      그래서 모델을 바꿔도 “언제 알리고 언제 침묵하는지”는 흔들리지 않는다.</p>
+    </div>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>3 / 10</span></footer>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">04 · 판단 ①</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">04</span>판단 ① — 개입하지 않는 쪽을 먼저 정한다</h2>
+    <p class="sec-sub">이 작품의 판단은 “무엇을 알릴까”가 아니라 <b>“무엇을 알리지 않을까”</b>에서 시작한다. 심사 기준의 판단 정확성 25점을 노리는 부분이다.</p>
+
+    <h3>4.1 TRIAGE — 개입하지 않는 네 가지</h3>
+    <table class="tbl">
+      <tr><th style="width:78mm">조건</th><th>결과</th></tr>
+      <tr><td>같은 <span class="mono">dedup_key</span> 사건이 <b>열려 있음</b></td><td>병합(<span class="mono">occurrences+1</span>), 알림 없음, 조사도 시작하지 않음</td></tr>
+      <tr><td>같은 사건이 <b>6시간 안에 해결</b>됐고 새 근거(payload 지문)가 없음</td><td>침묵</td></tr>
+      <tr><td>같은 <span class="mono">dedup_key</span> 로 <b>30분 안</b>에 알림을 보냈음</td><td>억제</td></tr>
+      <tr><td>정정 이벤트(<span class="mono">corrects_incident</span>)</td><td>새 사건을 만들지 않고 기존 사건을 이어받아 재조사</td></tr>
+    </table>
+
+    <h3>4.2 심각도 — 계산 근거를 같이 남긴다</h3>
+    <pre class="code">base(사건 종류) + 고객 수 + 결제액 위험 + 영향 범위 + 지속 시간 + 반복 + 고객 대기 + 정정 가중
+
+예: payment_webhook_gap(30) + 고객 1명(5) + 결제액 3.9만원(7) + 단일 주문(0) + 18분(1) + 대기 고객(10) = 53</pre>
+    <ul class="tight">
+      <li>고객 수와 결제액은 <b>로그 스케일</b>로 눌러 둔다. 고객 100명과 1000명이 10배 차이로 벌어지지 않게 하려는 것이다.</li>
+      <li>같은 심각도라도 <b>고객이 기다리는 건은 +10</b>, <b>이미 나간 안내를 정정해야 하는 건은 +20</b>을 더한다. 신뢰가 걸린 쪽을 앞세운다.</li>
+      <li>계산에 쓴 각 항목은 <span class="mono">severity_parts</span> 로 기록에 남는다. 나중에 “왜 53이었나”를 되짚을 수 있다.</li>
+    </ul>
+    <p class="foot-note" style="margin-top:1.4mm">위 18분·3.9만원은 fixture 의 모의 입력값이다. 실측 시간이 아니다.</p>
+
+    <h3>실행 기록에 남은 계산 내역 (severity_parts)</h3>
+    <table class="tbl compact">
+      <tr><th>run</th><th class="c">종류</th><th class="c">고객</th><th class="c">결제액</th><th class="c">범위</th><th class="c">지속</th><th class="c">대기</th><th class="c">정정</th><th class="c">합계</th><th class="c">임계값</th></tr>
+      <tr><td class="mono">s04-e04</td><td class="c">18</td><td class="c">5</td><td class="c">9</td><td class="c">0</td><td class="c">0</td><td class="c">10</td><td class="c">—</td><td class="c"><b>42</b></td><td class="c">40</td></tr>
+      <tr><td class="mono">s07-e07</td><td class="c">30</td><td class="c">7</td><td class="c">10</td><td class="c">0</td><td class="c">2</td><td class="c">10</td><td class="c">—</td><td class="c"><b>59</b></td><td class="c">70</td></tr>
+      <tr><td class="mono">s01-e01</td><td class="c">30</td><td class="c">5</td><td class="c">7</td><td class="c">0</td><td class="c">1</td><td class="c">10</td><td class="c">—</td><td class="c"><b>53</b></td><td class="c">40</td></tr>
+      <tr><td class="mono">s06-e06a</td><td class="c">30</td><td class="c">11</td><td class="c">15</td><td class="c">8</td><td class="c">4</td><td class="c">10</td><td class="c">—</td><td class="c"><b>78</b></td><td class="c">60</td></tr>
+      <tr><td class="mono">s06-e06b</td><td class="c">45</td><td class="c">5</td><td class="c">6</td><td class="c">0</td><td class="c">0</td><td class="c">10</td><td class="c">20</td><td class="c"><b>86</b></td><td class="c">60</td></tr>
+      <tr><td class="mono">s08-e08</td><td class="c">40</td><td class="c">25</td><td class="c">15</td><td class="c">18</td><td class="c">2</td><td class="c">—</td><td class="c">—</td><td class="c"><b>100</b></td><td class="c">70</td></tr>
+    </table>
+    <p class="foot-note">같은 53 이라도 s01 은 주간(40)에서 승인 카드, s07 의 59 는 야간(70)에서 이월이다. 합계가 아니라 <b>합계와 그날의 임계값의 관계</b>가 판정을 가른다.</p>
+
+    <div class="box" style="margin-top:3.4mm">
+      <div class="box-title">같은 심각도, 다른 교대 (개인화의 출발점)</div>
+      <p>심각도 59짜리 결제 웹훅 누락 사건은 <b>야간</b>이면 임계값 70을 넘지 못해 인계 브리핑으로 이월되고,
+      <b>주간</b>이면 임계값 40을 넘어 즉시 승인 카드가 된다. 판정을 참게 만드는 것은 모델의 절제가 아니라 <b>근무표에서 계산한 값</b>이다. (9쪽)</p>
+    </div>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>4 / 10</span></footer>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">05 · 판단 ②</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">05</span>판단 ② — GATE 다섯 갈래, 그리고 근거 게이트</h2>
+    <p class="sec-sub">근거가 부족하면 심각도가 100이어도 실행하지 않고 질문부터 띄운다. 순서 자체가 규칙이다.</p>
+
+    <h3>5.1 GATE — 순서가 있는 다섯 갈래</h3>
+    <table class="tbl">
+      <tr><th class="c" style="width:10mm">순서</th><th style="width:20mm">판정</th><th>조건</th><th style="width:62mm">사용자에게 보이는 것</th></tr>
+      <tr><td class="c">1</td><td><b>hold</b></td><td>근거 없는 주장 · 빠진 정보 · confidence &lt; 0.6</td><td>질문 1개. 실행 없음</td></tr>
+      <tr><td class="c">2</td><td><b>silent</b></td><td>심각도 &lt; 모아둠 기준</td><td>아무것도 안 보임(기록만)</td></tr>
+      <tr><td class="c">3</td><td><b>defer</b></td><td>모아둠 기준 ≤ 심각도 &lt; 교대 임계값</td><td>교대 종료 시각의 인계 브리핑으로 이월</td></tr>
+      <tr><td class="c">4</td><td><b>approval</b></td><td>임계값 이상 + 외부 영향 행동</td><td>승인 카드 1탭</td></tr>
+      <tr><td class="c">5</td><td><b>auto</b></td><td>임계값 이상 + 되돌릴 수 있는 내부 행동</td><td>조용히 실행</td></tr>
+    </table>
+
+    <p style="margin-bottom:1.4mm"><b>외부 영향 행동은 5종으로 고정</b>했다. 이 5종은 임계값을 넘어도 승인 없이 나가지 않는다.</p>
+    <div>
+      <span class="badge">webhook_replay</span><span class="badge">rollback_deploy</span><span class="badge">customer_reply</span>
+      <span class="badge">correction_notice</span><span class="badge">rerun_job</span>
+    </div>
+    <p class="foot-note" style="margin-top:1.6mm">반대로 내부 메모·로그 상세 요청(<span class="mono">internal_note</span>, <span class="mono">request_log_detail</span>)은 승인 없이 실행한다.</p>
+
+    <h3 style="margin-top:4mm">5.2 VALIDATE — 모델의 말을 그대로 믿지 않는다</h3>
+    <p><span class="mono">graph.validate_node</span> 가 네 가지를 본다.</p>
+    <table class="tbl compact">
+      <tr><th class="c" style="width:10mm">#</th><th>검사</th><th style="width:74mm">걸렸을 때 기록에 남는 문장</th></tr>
+      <tr><td class="c">1</td><td>주장 중 근거가 없거나, 없는 호출 id를 가리키는 것이 있는가</td><td>“근거 없는 주장 1건”</td></tr>
+      <tr><td class="c">2</td><td>주장이 아예 없는가</td><td>“검증할 주장 없음”</td></tr>
+      <tr><td class="c">3</td><td><span class="mono">missing_info</span> 가 비어 있지 않은가</td><td>“빠진 정보: job_error_detail”</td></tr>
+      <tr><td class="c">4</td><td>confidence 가 0.6 미만인가</td><td>“confidence 0.3 &lt; 0.6”</td></tr>
+    </table>
+    <h3>5.3 승인 카드에 실제로 오르는 것</h3>
+    <div class="box def" style="padding:2.4mm 3.2mm">
+      <p style="margin-bottom:1.2mm"><span class="muted" style="font-size:0.86em">승인 카드 · interrupt payload</span> &nbsp;
+      <b>심각도 53 / 임계값 40</b> · 주간 근무 &nbsp;|&nbsp; <span class="mono">webhook_replay</span> · 외부 영향</p>
+      <p style="margin-bottom:0"><span class="badge" style="background:#1f5fd6;border-color:#1f5fd6;color:#fff">승인</span><span class="badge">거절</span>
+      <span class="tagline" style="margin-left:2mm"><b>고객 회신 초안 · 주문 MS-2412-0041</b> · 응답이 없으면 실행되지 않는다.</span></p>
+    </div>
+
+    <h3>5.4 실제로 이렇게 멈춘다 — s04·s05 출력</h3>
+    <pre class="code">s04  사용자 응답: reject — "환불은 내가 원장 보고 직접 판단할게"
+     실행 False · outbox 0건 · 상태 rejected
+s05  GATE hold — 근거 부족: 빠진 정보 job_error_detail; confidence 0.3 &lt; 0.6
+     질문: daily_report_export 실패 상세를 archived 로그에서 열어 확인할까요?</pre>
+    <p>두 장면 모두 실행이 0건이다. 멈춘 것도 판단이고, 그 판단은 사유와 함께 기록에 남는다.</p>
+
+    <p>하나라도 걸리면 <b>hold</b>. LLM은 근거가 없어도 문장을 잘 만들고, 그 문장이 고객에게 나가면 되돌릴 수 없다.
+    그래서 모델의 자신감이 아니라 <b>호출 기록과의 대조</b>로 판단한다.</p>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>5 / 10</span></footer>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">06 · Deep Agents</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">06</span>Deep Agents가 맡는 단계와 기존 자산의 경계</h2>
+    <p class="sec-sub">조사 단계에서 바깥으로 나갈 수 있는 힘 자체를 빼 둔다. 쓰기 도구는 주지 않는다.</p>
+
+    <h3>6.1 조사 하위 에이전트 — 읽기 도구 5종</h3>
+    <table class="tbl compact">
+      <tr><th style="width:52mm">도구</th><th>용도</th></tr>
+      <tr><td class="mono">search_logs</td><td>운영 로그 검색(심각도·시간 순)</td></tr>
+      <tr><td class="mono">get_webhook_deliveries</td><td>주문별 웹훅 attempt·status·error</td></tr>
+      <tr><td class="mono">list_recent_commits</td><td>최근 배포·설정 변경</td></tr>
+      <tr><td class="mono">search_mail</td><td>고객·운영 메일</td></tr>
+      <tr><td class="mono">lookup_runbook</td><td>증상별 대응 절차</td></tr>
+    </table>
+
+    <p style="margin-bottom:1.4mm">시스템 프롬프트의 규칙은 네 줄이다.</p>
+    <ol class="tight">
+      <li>추측하지 말고 도구로 원문을 확인한다.</li>
+      <li>모든 주장에 근거 호출 id를 붙인다.</li>
+      <li>부족하면 confidence 를 낮추고 <span class="mono">missing_info</span> 에 무엇이 없는지 적는다.</li>
+      <li>마지막 답변은 정해진 JSON 하나만 낸다.</li>
+    </ol>
+    <p>Deep Agents 의 반환값은 <b>주장(claim) + 근거(도구 호출 id)</b> 형태로 고정되어 있고, VALIDATE 가 “근거 없는 주장”을 걸러 낸다.
+    그럴듯한 추측으로 회원에게 메일이 나가는 일을 구조적으로 막는 지점이다.</p>
+
+    <h3>6.2 모델은 교체 가능하게</h3>
+    <pre class="code">기본값: 오프라인 결정론 플래너 (HANDOVER_MODEL 없음) — API 키 없이 같은 입력 → 같은 판단
+실제 모델: HANDOVER_MODEL=openai:gpt-5.1   → 프롬프트·도구·게이트·기록은 그대로, 모델만 교체</pre>
+
+    <h3>6.3 기존 자산과 새로 구현한 범위</h3>
+    <p>“이게 기존 서비스 소개인가, 새로 만든 에이전트인가”에 답이 흐리면 작품이 흐려진다. 그래서 경계를 먼저 긋는다.</p>
+    <table class="tbl compact">
+      <tr><th style="width:24mm">구분</th><th>기존 자산</th><th>이 작품에서 새로 만든 것</th></tr>
+      <tr><td>문제 정의</td><td>실제 운영에서 겪은 사건 유형(웹훅 누락·배포 장애·문의 적체)</td><td>—</td></tr>
+      <tr><td>판단</td><td>없음(사람이 매번 판단)</td><td>TRIAGE 4분기, 심각도 계산식, GATE 5분기, VALIDATE 근거 게이트</td></tr>
+      <tr><td>조사</td><td>없음(사람이 로그를 뒤짐)</td><td>Deep Agents 조사 하위 에이전트 + 읽기 도구 5종</td></tr>
+      <tr><td>상태</td><td>없음</td><td><span class="mono">StateGraph</span> 9노드 + <span class="mono">interrupt</span> 승인</td></tr>
+      <tr><td>기록</td><td>없음</td><td><span class="mono">runs/&lt;run&gt;.json</span> 단계별 trace, <span class="mono">var/state</span> 사건·알림 상태</td></tr>
+      <tr><td>개인화</td><td>없음</td><td>교대 프로필 4종 → 임계값·채널·인계 시각</td></tr>
+    </table>
+    <p class="foot-note">기존 서비스의 코드·DB·전략 로직은 이 저장소에 한 줄도 들어 있지 않다. 가져온 것은 <b>사건의 모양</b>뿐이다.</p>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>6 / 10</span></footer>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">07 · 실행 기록</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">07</span>실행 기록 9건 — 같은 입력이면 같은 판단</h2>
+    <p class="sec-sub"><span class="mono">python -m handover_ops.cli --all</span> 로 재현된다. 결과는 <span class="mono">runs/</span> 에 JSON 으로 남고, 요약은 <span class="mono">runs/index.jsonl</span> 에 <b>run_id 당 1행</b>으로 쌓인다(재실행해도 9행).</p>
+
+    <table class="tbl">
+      <tr><th style="width:21mm">run</th><th>사건</th><th class="c" style="width:9mm">교대</th><th class="c" style="width:20mm">심각도/임계값</th><th style="width:29mm">판정</th><th style="width:45mm">상태</th></tr>
+      <tr><td class="mono">s01-e01</td><td>결제 웹훅 누락(신규)</td><td class="c">주</td><td class="c num-cell">53/40</td><td>approval</td><td><b>acted</b> <span class="muted">승인 후 재전송</span></td></tr>
+      <tr><td class="mono">s02-e02</td><td>같은 주문 재수신(35분 뒤)</td><td class="c">—</td><td class="c">—</td><td>duplicate</td><td><b>merged</b> <span class="muted">알림 0건</span></td></tr>
+      <tr><td class="mono">s03-e03</td><td>해결된 배포 장애 재감지</td><td class="c">—</td><td class="c">—</td><td>already_resolved</td><td><b>silent</b> <span class="muted">조사 시작 안 함</span></td></tr>
+      <tr><td class="mono">s04-e04</td><td>중복 결제 문의 → 거절</td><td class="c">주</td><td class="c num-cell">42/40</td><td>approval</td><td><b>rejected</b> <span class="muted">outbox 0건</span></td></tr>
+      <tr><td class="mono">s05-e05</td><td>예약 작업 실패 · 로그 유실</td><td class="c">중</td><td class="c num-cell">31/60</td><td>hold</td><td><b>held</b> <span class="muted">질문 1개</span></td></tr>
+      <tr><td class="mono">s06-e06a</td><td>결제 웹훅 누락(저녁)</td><td class="c">중</td><td class="c num-cell">78/60</td><td>approval</td><td><b>acted</b></td></tr>
+      <tr><td class="mono">s06-e06b</td><td>나간 안내 정정</td><td class="c">중</td><td class="c num-cell">86/60</td><td>approval</td><td><b>acted</b> <span class="muted">정정 안내로 교체</span></td></tr>
+      <tr><td class="mono">s07-e07</td><td>야간 · 같은 유형(59)</td><td class="c">야</td><td class="c num-cell">59/70</td><td>defer</td><td><b>deferred</b> <span class="muted">07:00 브리핑</span></td></tr>
+      <tr><td class="mono">s08-e08</td><td>야간 결제 전면 장애</td><td class="c">야</td><td class="c num-cell">100/70</td><td>approval</td><td><b>acted</b> <span class="muted">전화 알림 + 롤백</span></td></tr>
+    </table>
+
+    <h3>읽는 방법 세 가지</h3>
+    <table class="tbl compact">
+      <tr><th style="width:22mm">묶음</th><th>무엇을 보여 주는가</th></tr>
+      <tr><td><b>s02 · s03</b></td><td>판단 정확성의 앞면. 중복은 병합하고, 이미 해결된 건에는 아예 개입하지 않는다. s03 은 조사 단계까지 가지 않는다.</td></tr>
+      <tr><td><b>s04 · s05</b></td><td>사람의 자리와 정보의 자리. 거절은 실행하지 않고 기록으로 남고, 근거가 부족하면 질문 하나로 멈춘다.</td></tr>
+      <tr><td><b>s07 · s08</b></td><td>같은 사건, 다른 시간. 심각도 59는 야간에 이월되고 주간에 즉시 승인 카드가 된다. 심각도 100은 야간에도 전화로 깨운다.</td></tr>
+    </table>
+
+    <h3>기록 파일에서 그대로 가져온 부분 · s07</h3>
+    <pre class="code">"gate": {"severity": 59, "threshold": 70, "shift": "night", "decision": "defer",
+         "reason": "심각도 59 &lt; 야간 근무 (23:00-07:00) 임계값 70 — 야간→주간 인계 브리핑까지 이월"},
+"notification": {"plan": "digest", "channel": "app_push", "deliver_at": "2026-12-14T07:00:00+09:00"}</pre>
+
+    <div class="box ok">
+      <p>각 기록에는 입력·조사 근거·도구 호출 id·판단 사유·행동·보류 사유가 남는다.
+      <span class="mono">trace</span> 는 <span class="mono">INGEST → TRIAGE → INVESTIGATE → VALIDATE → DRAFT → GATE → (APPROVAL) → ACT → RECORD</span> 순서로 한 줄씩 쌓인다.
+      전체 상세는 <span class="mono">docs/execution-records.md</span> 에 있다.</p>
+    </div>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>7 / 10</span></footer>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">08 · 데이터와 비식별</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">08</span>데이터와 비식별 — 무엇을 빼는지를 먼저 정한다</h2>
+    <p class="sec-sub">공개 제출물이고 실행 기록도 함께 공개된다. 그래서 빼는 항목을 먼저 정하고, 코드를 그 선 안에서만 썼다(절제 노출).</p>
+
+    <h3>8.1 저장소·문서·영상에서 빼는 것</h3>
+    <table class="tbl">
+      <tr><th style="width:20mm">구분</th><th>빼는 것</th><th style="width:66mm">대신 쓰는 것</th></tr>
+      <tr><td>회원</td><td>이메일·전화·이름·결제수단·구독 등급 이력</td><td><span class="mono">고객A &lt;customer-a@example.com&gt;</span></td></tr>
+      <tr><td>키·토큰</td><td>봇 토큰, 배포 변수, DB 키, 거래소 키, 메일 발송 키</td><td>“환경변수로 주입, 저장소에 없음” 1줄</td></tr>
+      <tr><td>전략</td><td>분석 파라미터, 지표 규격, 진입·이탈 규칙, 비중</td><td>언급 없음(사건 종류도 결제·배포·문의만)</td></tr>
+      <tr><td>인프라</td><td>운영 DB 스키마·접속정보, 내부 URL, 관리자 경로, 서버 IP</td><td>“운영 서비스에서 발생한 사건” 서술만</td></tr>
+      <tr><td>사업 수치</td><td>회원 수, 거래 규모, 입금 내역, 전환 지표</td><td>“유료 구독 서비스” 사실만</td></tr>
+      <tr><td>사람</td><td>근무처·업종·거주지·실제 근무표</td><td>“3조2교대”, “1인 사업자”까지만</td></tr>
+      <tr><td>계정</td><td>봇 핸들, 이슈·PR 번호, 계정명, 커밋에 남은 이메일</td><td>언급 없음</td></tr>
+    </table>
+
+    <h3>8.2 쓰는 데이터의 규칙</h3>
+    <ul class="tight">
+      <li>고객은 <span class="mono">고객A</span>, 주문은 <span class="mono">MS-2412-****</span> 형태의 가명이다. <span class="mono">MS-</span> 접두어는 실제 주문번호 체계와 겹치지 않게 잡았다.</li>
+      <li>실행은 <span class="mono">var/outbox/*.json</span> 파일로만 남는다. 실제 메일 발송·배포·결제 재전송은 하지 않는다.</li>
+      <li>이미지·영상에 들어가는 터미널은 새 셸에서 시작하고, 계정명·홈 경로·이전 명령 이력을 화면에 남기지 않는다.</li>
+    </ul>
+
+    <h3>8.3 쓰지 않는 표현</h3>
+    <p>문서·영상·README·발표 자료 어디에도 다음 네 묶음은 쓰지 않는다. 대신 <b>시장분석 구독 서비스·구독 회원·운영 사건</b> 같은 말로 쓴다.</p>
+    <table class="tbl compact">
+      <tr><th style="width:26mm">묶음</th><th>쓰지 않는 것</th></tr>
+      <tr><td>매매·수익</td><td>매매·수익·성과를 약속하거나 권유하는 표현, 특정 종목을 권하는 표현, 개인 상담을 뜻하는 표현</td></tr>
+      <tr><td>자격</td><td>감독기관의 승인·인증을 받은 것으로 읽히는 표현</td></tr>
+      <tr><td>운영</td><td>사람이 없어도 완전히 돌아간다거나 결과를 보장한다는 표현</td></tr>
+      <tr><td>사업 수치</td><td>회원 수·거래 규모·입금 내역·전환 지표를 숫자로 제시하는 것</td></tr>
+    </table>
+    <h3>8.4 영상 촬영 규칙</h3>
+    <div class="cols2">
+      <div>
+        <ul class="tight">
+          <li>시크릿 창 또는 별도 프로필. 로그인 상태·탭·알림·아바타가 화면에 남지 않게 한다.</li>
+          <li>사이트 화면은 비로그인 공개 홈 상단만. 요금표·가입 버튼·관리자 화면은 넣지 않는다.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="tight">
+          <li>터미널은 새 셸에서 시작. 사용자명·홈 경로·이전 명령 이력이 보이지 않게 한다.</li>
+          <li>화면 한쪽에 <b>«모의 데이터 · 외부 발송 없음»</b> 배지를 처음부터 끝까지 띄운다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-note">이 문서의 숫자는 <b>심각도·임계값·실행 건수</b>뿐이다. 사업 수치와 무관한 에이전트 내부 값이다.</p>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>8 / 10</span></footer>
+</section>
+
+<!-- ============================== 9 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">09 · 개인화</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">09</span>개인화 — 같은 사건이 교대에 따라 다르게 처리된다</h2>
+    <p class="sec-sub"><span class="mono">data/profiles.json</span> 에 프로필 4종. 근무표를 바꾸면 알림 시각·채널·임계값이 같이 바뀐다.</p>
+
+    <table class="tbl">
+      <tr><th style="width:34mm">교대</th><th class="c">알림 임계값</th><th class="c">모아둠 기준</th><th class="c">긴급(전화) 기준</th><th class="c">인계 브리핑</th></tr>
+      <tr><td>주 07–15</td><td class="c num-cell">40</td><td class="c num-cell">20</td><td class="c num-cell">85</td><td class="c">15:00</td></tr>
+      <tr><td>중 15–23</td><td class="c num-cell">60</td><td class="c num-cell">30</td><td class="c num-cell">85</td><td class="c">23:00</td></tr>
+      <tr><td>야 23–07</td><td class="c num-cell">70</td><td class="c num-cell">35</td><td class="c num-cell">85</td><td class="c">07:00</td></tr>
+      <tr><td>휴무</td><td class="c num-cell">50</td><td class="c num-cell">25</td><td class="c num-cell">80</td><td class="c">—</td></tr>
+    </table>
+
+    <h3>시연 장면 — 같은 사건(심각도 59)을 두 시간대에 넣는다</h3>
+    <div class="cols2">
+      <div class="vs night">
+        <div class="vs-head">야간 23–07 · 임계값 70</div>
+        <div class="vs-body">
+          <div class="verdict">defer</div>
+          <p style="margin:1mm 0 0 0">59 &lt; 70 이라 지금 깨우지 않는다. 알림은 모아 두고 다음 교대 인계 브리핑(07:00)으로 넘긴다.</p>
+          <p class="muted" style="margin:1.6mm 0 0 0;font-size:0.92em">기록: <span class="mono">s07-e07</span> · notification <span class="mono">digest</span></p>
+        </div>
+      </div>
+      <div class="vs day">
+        <div class="vs-head">주간 07–15 · 임계값 40</div>
+        <div class="vs-body">
+          <div class="verdict">approval</div>
+          <p style="margin:1mm 0 0 0">59 ≥ 40 이라 바로 승인 카드가 뜬다. 외부 영향 행동이라 승인 전에는 실행하지 않는다.</p>
+          <p class="muted" style="margin:1.6mm 0 0 0;font-size:0.92em">기록: 같은 이벤트를 주간 프로필로 재실행 · notification <span class="mono">now</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box note" style="margin-top:3.4mm">
+      <p>모델이 “알아서 참아 주는” 방식이 아니라, <b>근무표에서 계산한 값</b>으로 참게 만든다. 그래서 같은 모델·같은 프롬프트에서도 결과가 재현되고, 근무표를 바꾸면 행동이 따라 바뀐다.</p>
+    </div>
+
+    <h3>교대와 심각도가 만나면 — 세 장면</h3>
+    <table class="tbl compact">
+      <tr><th>장면</th><th class="c" style="width:17mm">심각도</th><th class="c" style="width:21mm">교대·임계값</th><th style="width:58mm">알림</th><th style="width:26mm">판정</th></tr>
+      <tr><td>야간 결제 웹훅 누락 (s07)</td><td class="c num-cell">59</td><td class="c">야 70</td><td>07:00 인계 브리핑(digest)</td><td><b>defer</b></td></tr>
+      <tr><td>같은 사건, 주간으로 재실행</td><td class="c num-cell">59</td><td class="c">주 40</td><td>앱 알림 즉시</td><td><b>approval</b></td></tr>
+      <tr><td>야간 결제 전면 장애 (s08)</td><td class="c num-cell">100</td><td class="c">야 70</td><td>전화(phone_call)</td><td><b>approval</b> · 승인 후 롤백</td></tr>
+    </table>
+    <p class="foot-note">전화는 긴급 기준(85)을 넘을 때만 쓴다. 그 아래는 앱 알림, 모아둠 구간은 인계 브리핑으로 내려간다.</p>
+
+    <h3>확인 방법</h3>
+    <pre class="code">python -m handover_ops.cli --scenario s07     # 야간 → defer, 07:00 인계 브리핑
+pytest -q                                     # 13 passed (개인화 비교 포함, 오프라인)</pre>
+    <p class="foot-note">2교대·주간 사무직 프로필도 같은 형식으로 들어 있어, 교대 체계를 바꿔도 코드 수정 없이 임계값·채널·인계 시각이 따라온다.</p>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>9 / 10</span></footer>
+</section>
+
+<!-- ============================== 10 ============================== -->
+<section class="page">
+  <header class="ph"><span class="ph-l"><b>인계하는 비서</b> · Handover Ops Agent</span><span class="ph-r">10 · 실패 처리·한계·재현</span></header>
+  <div class="page-body">
+    <h2 class="sec"><span class="num">10</span>실패 처리 · 지표 · 한계 · 재현</h2>
+    <p class="sec-sub">잰 것과 아직 못 잰 것을 갈라 적는다. 없는 숫자는 지어내지 않는다.</p>
+
+    <h3>10.1 실패 처리 3건</h3>
+    <table class="tbl compact">
+      <tr><th style="width:60mm">실패</th><th>이 작품의 처리</th><th style="width:62mm">기록</th></tr>
+      <tr><td>이미 해결된 사건을 다시 받음(s03)</td><td>개입하지 않음. 조사조차 시작하지 않음</td><td><b>silent</b> · “0.4시간 전 해결 · 새 근거 없음”</td></tr>
+      <tr><td>조사 근거가 유실됨(s05)</td><td>결론을 만들지 않고 질문 1개로 보류</td><td><b>hold</b> · <span class="mono">missing_info: job_error_detail</span> · confidence 0.3</td></tr>
+      <tr><td>사용자가 승인을 거절함(s04)</td><td>실행하지 않음. outbox 0건</td><td><b>rejected</b> · 거절 사유 문장 그대로</td></tr>
+    </table>
+
+    <h3>10.2 지금 잰 것과 앞으로 잴 것</h3>
+    <table class="tbl compact">
+      <tr><th style="width:26mm">구분</th><th>내용</th></tr>
+      <tr><td><b>잰 것</b></td><td>오프라인 시험 13개 통과(<span class="mono">pytest -q</span>, 3초대) · 시나리오 9건 재현 · 각 실행의 단계별 trace · 색인 재실행 시 9행 유지</td></tr>
+      <tr><td><b>앞으로</b></td><td>실제 적용 뒤 — ① 알림 대비 침묵 비율 ② 승인 카드에서 사용자가 판단한 시간 ③ 나중에 뒤집힌 판단(오탐) 건수 ④ 안내 뒤 재문의 수 ⑤ 교대별 알림 건수 변화</td></tr>
+    </table>
+
+    <h3>10.3 한계</h3>
+    <ol class="tight">
+      <li><b>기본 실행은 결정론 플래너</b>다. 재현성과 무과금을 위한 선택이고, 실제 LLM 의 문장 품질은 <span class="mono">HANDOVER_MODEL</span> 로 확인해야 한다.</li>
+      <li><b>도구는 파일 fixture</b>다. 로그·웹훅·커밋이 실제 시스템이 아니라 JSON 파일이다. 실연결은 도구 함수만 교체하면 되고 판단 규칙은 그대로 둘 수 있다.</li>
+      <li><b>승인 UI 는 CLI 와 LangGraph interrupt</b>다. 앱 화면(1탭 카드)은 이 저장소 밖이다. interrupt 로 멈췄다가 <span class="mono">Command(resume=…)</span> 로 재개되는 구조는 같다.</li>
+      <li><b>복잡한 근본 원인은 다루지 않는다.</b> 단일 원인 가설 하나만 세운다. 원인 사슬 추적은 다음 단계다.</li>
+      <li><b>실제 적용 범위</b>: 사건 유형과 판단 규칙은 실제 운영에서 왔고, 실행 기록은 모의 데이터 재현이다. 실운영 로그로 돌린 결과는 아직 없다.</li>
+      <li><b>LangSmith 무료 한도</b>: trace 를 몰아서 만들면 한도에 걸린다. 로컬 기록을 항상 남기는 이유다.</li>
+    </ol>
+
+    <h3>10.4 재현 방법</h3>
+    <pre class="code">python3 -m venv .venv &amp;&amp; source .venv/bin/activate     # 파이썬 3.12
+pip install -r requirements.txt
+
+pytest -q                          # 13 passed
+python -m handover_ops.cli --all   # 시나리오 9건 + 기록 표 (항상 깨끗한 상태에서 시작)
+python -m handover_ops.cli --table # 표만 다시 보기</pre>
+    <p class="foot-note">산출물: <span class="mono">runs/&lt;run&gt;.json</span>(단계별 trace) · <span class="mono">var/state/incidents.json</span> · <span class="mono">var/state/notifications.jsonl</span> · <span class="mono">var/outbox/*.json</span>.
+    다음 단계는 실도구 연결(읽기부터), 승인 카드의 앱 화면 렌더, 원인 사슬 추적, 07:00 인계 브리핑 문서 자동 생성이다.</p>
+  </div>
+  <footer class="pf"><span>2026 LangChain Personal Agent Hackathon · 팀 서프스트래티지</span><span>10 / 10</span></footer>
+</section>
+
+</body>
+</html>

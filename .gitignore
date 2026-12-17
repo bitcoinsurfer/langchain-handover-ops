@@ -5,3 +5,4 @@ var/
 .pytest_cache/
 .demo/
 .proto/
+.pdfbuild/
