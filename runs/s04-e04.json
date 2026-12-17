@@ -266,7 +266,7 @@
       }
     },
     {
-      "step": "GATE",
+      "step": "APPROVAL",
       "at": "2026-12-18T11:30:00+09:00",
       "decision": "approval_response",
       "reason": "사용자 응답: reject",
@@ -281,5 +281,5 @@
     }
   ],
   "summary": "INC-0001 · customer_inquiry · 심각도 42/40(주간 근무 (07:00-15:00)) · rejected",
-  "recorded_at": "2026-12-17T22:59:35+09:00"
+  "recorded_at": "2026-12-17T23:00:10+09:00"
 }

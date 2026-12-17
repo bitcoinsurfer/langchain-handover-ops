@@ -293,7 +293,7 @@
       }
     },
     {
-      "step": "GATE",
+      "step": "APPROVAL",
       "at": "2026-12-19T16:40:00+09:00",
       "decision": "approval_response",
       "reason": "사용자 응답: approve",
@@ -317,5 +317,5 @@
     }
   ],
   "summary": "INC-0001 · payment_webhook_gap · 심각도 78/60(중간 근무 (15:00-23:00)) · acted",
-  "recorded_at": "2026-12-17T22:59:35+09:00"
+  "recorded_at": "2026-12-17T23:00:10+09:00"
 }

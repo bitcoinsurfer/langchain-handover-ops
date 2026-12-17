@@ -263,7 +263,7 @@ def build_graph(
         return {
             "approval": response,
             **(({"status": "rejected"}) if rejected else {}),
-            "trace": [{"step": "GATE", "at": state["now"], "decision": "approval_response",
+            "trace": [{"step": "APPROVAL", "at": state["now"], "decision": "approval_response",
                        "reason": f"사용자 응답: {response.get('decision')}",
                        "evidence": [f"incident:{state['incident']['id']}"]}],
         }

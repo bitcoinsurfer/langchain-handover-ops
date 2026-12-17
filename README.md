@@ -186,7 +186,7 @@ python -m handover_ops.cli --table
 | `runs/index.jsonl` | 실행 요약 표 |
 
 `runs/<run>.json` 의 `trace` 는 단계별로 남는다.
-`INGEST → TRIAGE → INVESTIGATE → VALIDATE → DRAFT → GATE → (approval_response) → ACT → RECORD`
+`INGEST → TRIAGE → INVESTIGATE → VALIDATE → DRAFT → GATE → (APPROVAL) → ACT → RECORD`
 
 ---
 

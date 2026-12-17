@@ -279,7 +279,7 @@
       }
     },
     {
-      "step": "GATE",
+      "step": "APPROVAL",
       "at": "2026-12-14T03:40:00+09:00",
       "decision": "approval_response",
       "reason": "사용자 응답: approve",
@@ -303,5 +303,5 @@
     }
   ],
   "summary": "INC-0001 · deploy_failure · 심각도 100/70(야간 근무 (23:00-07:00)) · acted",
-  "recorded_at": "2026-12-17T22:59:35+09:00"
+  "recorded_at": "2026-12-17T23:00:11+09:00"
 }
