@@ -1,0 +1,7 @@
+[
+  {"sha": "b21f7c9", "at": "2026-12-10T18:10:00+09:00", "author": "ops-bot", "service": "payments", "previous_sha": "7d10e55", "message": "payments: v2.14.0 release"},
+  {"sha": "a71d0f2", "at": "2026-12-14T02:50:00+09:00", "author": "ops-bot", "service": "payments", "previous_sha": "b21f7c9", "message": "payments: v2.15.0 release (ledger rewrite, sql pool 4 -> 2)"},
+  {"sha": "9f3c1ab", "at": "2026-12-17T13:55:02+09:00", "author": "ops-bot", "service": "payments", "previous_sha": "b21f7c9", "message": "payments: reduce webhook retry attempts 5 -> 2 and drop backoff"},
+  {"sha": "4be71d2", "at": "2026-12-18T09:40:30+09:00", "author": "ops-bot", "service": "web", "previous_sha": "aa1b7c0", "message": "web: hotfix signup 500 (missing env var) v2.13.4"},
+  {"sha": "c93be10", "at": "2026-12-19T15:40:00+09:00", "author": "ops-bot", "service": "cs", "previous_sha": "aa1b7c0", "message": "cs: cancel policy note update"}
+]

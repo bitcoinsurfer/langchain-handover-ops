@@ -1,0 +1,336 @@
+{
+  "run_id": "s06-e06b",
+  "scenario_id": "s06",
+  "now": "2026-12-19T21:00:00+09:00",
+  "profile_id": "shift_3_2",
+  "event": {
+    "id": "e06b",
+    "kind": "correction",
+    "source": "cs-note",
+    "received_at": "2026-12-19T21:00:00+09:00",
+    "dedup_key": "correction:MS-2412-0072",
+    "payload": {
+      "order_id": "MS-2412-0072",
+      "customer_waiting": true
+    },
+    "severity_inputs": {
+      "customers_affected": 1,
+      "revenue_at_risk_krw": 29000,
+      "error_scope": "single_order",
+      "duration_min": 0
+    },
+    "note": "CS 확인: 고객이 직접 취소 요청한 주문이었음",
+    "corrects_incident": "INC-0001"
+  },
+  "shift": {
+    "label": "중간 근무 (15:00-23:00)",
+    "start": "15:00",
+    "end": "23:00",
+    "notify_threshold": 60,
+    "digest_floor": 30,
+    "urgent_threshold": 85,
+    "channels": [
+      "app_push"
+    ],
+    "urgent_channel": "phone_call",
+    "name": "evening",
+    "profile_id": "shift_3_2",
+    "profile_label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "starts_at": "2026-12-19T15:00:00+09:00",
+    "ends_at": "2026-12-19T23:00:00+09:00",
+    "handover_at": "2026-12-20T07:00:00+09:00",
+    "handover_label": "야간→주간 인계 브리핑"
+  },
+  "incident": {
+    "id": "INC-0001",
+    "dedup_key": "webhook:MS-2412-0072",
+    "kind": "payment_webhook_gap",
+    "status": "resolved",
+    "opened_at": "2026-12-19T16:40:00+09:00",
+    "updated_at": "2026-12-19T21:00:00+09:00",
+    "closed_at": "2026-12-19T21:00:00+09:00",
+    "event_ids": [
+      "e06a"
+    ],
+    "occurrences": 1,
+    "notification_count": 2,
+    "last_notified_at": "2026-12-19T21:00:00+09:00",
+    "drafts": [
+      {
+        "at": "2026-12-19T16:40:00+09:00",
+        "title": "고객 회신 초안 · 주문 MS-2412-0072",
+        "kind": "customer_reply",
+        "status": "executed"
+      },
+      {
+        "at": "2026-12-19T21:00:00+09:00",
+        "title": "정정 안내 초안 · 주문 MS-2412-0072",
+        "kind": "correction_notice",
+        "status": "executed"
+      }
+    ],
+    "actions": [
+      {
+        "at": "2026-12-19T16:40:00+09:00",
+        "kind": "webhook_replay",
+        "path": "var/outbox/s06-e06a-webhook_replay-MS-2412-0072.json",
+        "approved_by": "user"
+      },
+      {
+        "at": "2026-12-19T21:00:00+09:00",
+        "kind": "correction_notice",
+        "path": "var/outbox/s06-e06b-correction_notice-MS-2412-0072.json",
+        "approved_by": "user"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-19T16:40:00+09:00",
+        "type": "opened",
+        "detail": "payment_webhook_gap 사건으로 열림 (이벤트 e06a)"
+      },
+      {
+        "at": "2026-12-19T16:40:00+09:00",
+        "type": "action",
+        "detail": "webhook_replay 실행 (s06-e06a-webhook_replay-MS-2412-0072.json)"
+      },
+      {
+        "at": "2026-12-19T16:40:00+09:00",
+        "type": "run_end",
+        "detail": "s06-e06a → acted: 같은 건 없음 → INC-0001 신규 등록"
+      },
+      {
+        "at": "2026-12-19T21:00:00+09:00",
+        "type": "correction",
+        "detail": "CS 확인: 고객이 직접 취소 요청한 주문이었음"
+      },
+      {
+        "at": "2026-12-19T21:00:00+09:00",
+        "type": "action",
+        "detail": "correction_notice 실행 (s06-e06b-correction_notice-MS-2412-0072.json)"
+      },
+      {
+        "at": "2026-12-19T21:00:00+09:00",
+        "type": "run_end",
+        "detail": "s06-e06b → acted: INC-0001 에 대한 정정 — 열린 사건을 다시 조사"
+      }
+    ],
+    "signature": "3bf0532869da"
+  },
+  "triage": {
+    "decision": "correction",
+    "reason": "INC-0001 에 대한 정정 — 열린 사건을 다시 조사",
+    "evidence": [
+      "event:e06b"
+    ]
+  },
+  "investigation": {
+    "root_cause": "정정: 해당 주문은 고객이 직접 취소 요청한 건 — 결제 실패가 아니므로 이전 판단(결제 실패 안내)이 틀렸다",
+    "confidence": 0.88,
+    "claims": [
+      {
+        "text": "고객 취소 요청 메일이 확인됨",
+        "evidence": [
+          "call-001"
+        ]
+      },
+      {
+        "text": "주문은 취소 처리 대상이며 재전송 대상이 아님",
+        "evidence": [
+          "call-002",
+          "call-001"
+        ]
+      }
+    ],
+    "missing_info": [],
+    "recommended_action": {
+      "kind": "correction_notice",
+      "params": {
+        "order_id": "MS-2412-0072"
+      }
+    },
+    "tool_calls_used": [
+      "call-001",
+      "call-002",
+      "call-003"
+    ],
+    "evidence": [
+      {
+        "call_id": "call-001",
+        "tool": "search_mail",
+        "args": {
+          "query": "MS-2412-0072"
+        },
+        "result_excerpt": "{\"tool\": \"search_mail\", \"query\": \"MS-2412-0072\", \"results\": [{\"id\": \"mail_1002\", \"from\": \"고객B <customer-b@example.com>\", \"received_at\": \"2026-12-19T15:58:00+09:00\", \"subject\": \"주문 MS-2412-0072 취소 요청\", \"body\": \"방금 결제한 주문 MS-2412-0072 취소 요청드립니다. 실수로 두 번 눌렀어요.\"}], \"results_note\": \"결과가 길어 일부만 표시\"}"
+      },
+      {
+        "call_id": "call-002",
+        "tool": "search_logs",
+        "args": {
+          "query": "MS-2412-0072"
+        },
+        "result_excerpt": "{\"tool\": \"search_logs\", \"query\": \"MS-2412-0072\", \"matches\": 3, \"results\": [{\"ts\": \"2026-12-19T16:40:41+09:00\", \"level\": \"ERROR\", \"service\": \"payments\", \"message\": \"retry queue exhausted (max_attempts=2) manual replay required order=MS-2412-0072\", \"ref\": \"dlv_72cc02\"}, {\"ts\": \"2026-12-19T16:38:10+09:00\", \"level\": \"WARN\", \"service\": \"payments\", \"message\": \"webhook delivery failed status=504 endpoint"
+      },
+      {
+        "call_id": "call-003",
+        "tool": "get_webhook_deliveries",
+        "args": {
+          "order_id": "MS-2412-0072"
+        },
+        "result_excerpt": "{\"tool\": \"get_webhook_deliveries\", \"order_id\": \"MS-2412-0072\", \"deliveries\": [{\"delivery_id\": \"dlv_72cc01\", \"attempt\": 1, \"at\": \"2026-12-19T16:38:10+09:00\", \"endpoint\": \"/webhook/payments/subscription\", \"status\": 504, \"error\": \"gateway timeout\"}, {\"delivery_id\": \"dlv_72cc02\", \"attempt\": 2, \"at\": \"2026-12-19T16:39:02+09:00\", \"endpoint\": \"/webhook/payments/subscription\", \"status\": 504, \"error\": \"gat"
+      }
+    ],
+    "tool_calls": [
+      "call-001",
+      "call-002",
+      "call-003"
+    ],
+    "model": "offline-planner"
+  },
+  "validation": {
+    "ok": true,
+    "needs_info": false,
+    "reasons": [],
+    "verified_claims": 2,
+    "evidence_count": 3
+  },
+  "draft": {
+    "draft_kind": "correction_notice",
+    "title": "정정 안내 초안 · 주문 MS-2412-0072",
+    "body": "안녕하세요, 주문 MS-2412-0072 건과 관련해 이전 안내를 정정드립니다.\n\n확인 결과 해당 주문은 고객님께서 직접 취소를 요청하신 건으로, 결제 오류가 아니었습니다.\n재결제나 추가 청구는 없으며, 취소 처리만 진행하겠습니다.\n잘못 안내드린 점 사과드립니다.\n\n— 서프스트래티지 운영",
+    "risk": "external",
+    "action_kind": "correction_notice",
+    "basis": "- 고객 취소 요청 메일이 확인됨 (근거: call-001)\n- 주문은 취소 처리 대상이며 재전송 대상이 아님 (근거: call-002, call-001)"
+  },
+  "gate": {
+    "severity": 86,
+    "threshold": 60,
+    "digest_floor": 30,
+    "shift": "evening",
+    "shift_label": "중간 근무 (15:00-23:00)",
+    "external_action": true,
+    "decision": "approval",
+    "reason": "심각도 86 ≥ 임계값 60 · 외부 영향 행동(correction_notice) → 승인 필요",
+    "notification": {
+      "plan": "now",
+      "channel": "phone_call"
+    },
+    "severity_parts": {
+      "base": 45,
+      "customers": 5,
+      "revenue": 6,
+      "scope": 0,
+      "duration": 0,
+      "recurrence": 0,
+      "customer_waiting": 10,
+      "correction_prior_action": 20
+    },
+    "action_kind": "correction_notice"
+  },
+  "approval": {
+    "decision": "approve",
+    "by": "user",
+    "note": "정정 안내 보내"
+  },
+  "action": {
+    "executed": true,
+    "kind": "correction_notice",
+    "path": "var/outbox/s06-e06b-correction_notice-MS-2412-0072.json",
+    "approved_by": "user",
+    "order_id": "MS-2412-0072"
+  },
+  "notification": {
+    "plan": "now",
+    "channel": "phone_call"
+  },
+  "status": "acted",
+  "trace": [
+    {
+      "step": "INGEST",
+      "at": "2026-12-19T21:00:00+09:00",
+      "event": "e06b",
+      "kind": "correction",
+      "shift": "evening (중간 근무 (15:00-23:00))",
+      "detail": "이벤트 수신 · cs-note · order_id=MS-2412-0072, customer_waiting=True"
+    },
+    {
+      "step": "TRIAGE",
+      "at": "2026-12-19T21:00:00+09:00",
+      "decision": "correction",
+      "reason": "INC-0001 정정 접수",
+      "evidence": [
+        "event:e06b"
+      ]
+    },
+    {
+      "step": "INVESTIGATE",
+      "at": "2026-12-19T21:00:00+09:00",
+      "agent": "deep-agents",
+      "root_cause": "정정: 해당 주문은 고객이 직접 취소 요청한 건 — 결제 실패가 아니므로 이전 판단(결제 실패 안내)이 틀렸다",
+      "confidence": 0.88,
+      "tool_calls": [
+        "call-001",
+        "call-002",
+        "call-003"
+      ],
+      "detail": "search_mail({\"query\": \"MS-2412-0072\"}) · search_logs({\"query\": \"MS-2412-0072\"}) · get_webhook_deliveries({\"order_id\": \"MS-2412-0072\"})"
+    },
+    {
+      "step": "VALIDATE",
+      "at": "2026-12-19T21:00:00+09:00",
+      "ok": true,
+      "reasons": [],
+      "detail": "근거 3건 · 검증된 주장 2건"
+    },
+    {
+      "step": "DRAFT",
+      "at": "2026-12-19T21:00:00+09:00",
+      "kind": "correction_notice",
+      "risk": "external",
+      "title": "정정 안내 초안 · 주문 MS-2412-0072"
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-19T21:00:00+09:00",
+      "decision": "approval",
+      "severity": 86,
+      "threshold": 60,
+      "reason": "심각도 86 ≥ 임계값 60 · 외부 영향 행동(correction_notice) → 승인 필요",
+      "severity_parts": {
+        "base": 45,
+        "customers": 5,
+        "revenue": 6,
+        "scope": 0,
+        "duration": 0,
+        "recurrence": 0,
+        "customer_waiting": 10,
+        "correction_prior_action": 20
+      }
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-19T21:00:00+09:00",
+      "decision": "approval_response",
+      "reason": "사용자 응답: approve",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "ACT",
+      "at": "2026-12-19T21:00:00+09:00",
+      "action": "correction_notice",
+      "executed": true,
+      "evidence": [
+        "outbox:s06-e06b-correction_notice-MS-2412-0072.json"
+      ]
+    },
+    {
+      "step": "RECORD",
+      "at": "2026-12-19T21:00:00+09:00",
+      "status": "acted"
+    }
+  ],
+  "summary": "INC-0001 · correction · 심각도 86/60(중간 근무 (15:00-23:00)) · acted",
+  "recorded_at": "2026-12-17T22:59:35+09:00"
+}

@@ -1,0 +1,17 @@
+{
+  "MS-2412-0031": [
+    {"delivery_id": "dlv_31aa01", "attempt": 1, "at": "2026-12-13T23:28:02+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"},
+    {"delivery_id": "dlv_31aa02", "attempt": 2, "at": "2026-12-13T23:29:40+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"}
+  ],
+  "MS-2412-0041": [
+    {"delivery_id": "dlv_7f21aa", "attempt": 1, "at": "2026-12-17T14:02:11+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"},
+    {"delivery_id": "dlv_7f21ab", "attempt": 2, "at": "2026-12-17T14:03:02+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"}
+  ],
+  "MS-2412-0067": [
+    {"delivery_id": "dlv_67bb01", "attempt": 1, "at": "2026-12-18T11:22:48+09:00", "endpoint": "/webhook/payments/charge", "status": 500, "error": "ledger write timeout (응답 유실 가능)"}
+  ],
+  "MS-2412-0072": [
+    {"delivery_id": "dlv_72cc01", "attempt": 1, "at": "2026-12-19T16:38:10+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"},
+    {"delivery_id": "dlv_72cc02", "attempt": 2, "at": "2026-12-19T16:39:02+09:00", "endpoint": "/webhook/payments/subscription", "status": 504, "error": "gateway timeout"}
+  ]
+}

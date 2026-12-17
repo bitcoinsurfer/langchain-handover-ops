@@ -1,0 +1,285 @@
+{
+  "run_id": "s04-e04",
+  "scenario_id": "s04",
+  "now": "2026-12-18T11:30:00+09:00",
+  "profile_id": "shift_3_2",
+  "event": {
+    "id": "e04",
+    "kind": "customer_inquiry",
+    "source": "mail",
+    "received_at": "2026-12-18T11:30:00+09:00",
+    "dedup_key": "inquiry:MS-2412-0067",
+    "payload": {
+      "order_id": "MS-2412-0067",
+      "channel": "email",
+      "customer_waiting": true
+    },
+    "severity_inputs": {
+      "customers_affected": 1,
+      "revenue_at_risk_krw": 58000,
+      "error_scope": "single_order",
+      "duration_min": 5
+    },
+    "note": "중복 결제 문의 메일"
+  },
+  "shift": {
+    "label": "주간 근무 (07:00-15:00)",
+    "start": "07:00",
+    "end": "15:00",
+    "notify_threshold": 40,
+    "digest_floor": 20,
+    "urgent_threshold": 85,
+    "channels": [
+      "app_push"
+    ],
+    "urgent_channel": "phone_call",
+    "name": "day",
+    "profile_id": "shift_3_2",
+    "profile_label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "starts_at": "2026-12-18T07:00:00+09:00",
+    "ends_at": "2026-12-18T15:00:00+09:00",
+    "handover_at": "2026-12-19T07:00:00+09:00",
+    "handover_label": "야간→주간 인계 브리핑"
+  },
+  "incident": {
+    "id": "INC-0001",
+    "dedup_key": "inquiry:MS-2412-0067",
+    "kind": "customer_inquiry",
+    "status": "open",
+    "opened_at": "2026-12-18T11:30:00+09:00",
+    "updated_at": "2026-12-18T11:30:00+09:00",
+    "closed_at": null,
+    "event_ids": [
+      "e04"
+    ],
+    "occurrences": 1,
+    "notification_count": 1,
+    "last_notified_at": "2026-12-18T11:30:00+09:00",
+    "drafts": [],
+    "actions": [],
+    "timeline": [
+      {
+        "at": "2026-12-18T11:30:00+09:00",
+        "type": "opened",
+        "detail": "customer_inquiry 사건으로 열림 (이벤트 e04)"
+      },
+      {
+        "at": "2026-12-18T11:30:00+09:00",
+        "type": "run_end",
+        "detail": "s04-e04 → rejected: 같은 건 없음 → INC-0001 신규 등록"
+      }
+    ],
+    "signature": "09833313c138"
+  },
+  "triage": {
+    "decision": "new",
+    "reason": "같은 건 없음 → INC-0001 신규 등록",
+    "evidence": [
+      "incident:INC-0001"
+    ]
+  },
+  "investigation": {
+    "root_cause": "ledger 응답 유실로 승인 여부가 불확실 — 중복 결제 여부는 원장 확인이 필요",
+    "confidence": 0.72,
+    "claims": [
+      {
+        "text": "고객이 중복 결제를 문의함",
+        "evidence": [
+          "call-001"
+        ]
+      },
+      {
+        "text": "결제 시도가 ledger write timeout(500)으로 응답 유실됨",
+        "evidence": [
+          "call-003",
+          "call-002"
+        ]
+      }
+    ],
+    "missing_info": [],
+    "recommended_action": {
+      "kind": "customer_reply",
+      "params": {
+        "order_id": "MS-2412-0067",
+        "tone": "확인중"
+      }
+    },
+    "tool_calls_used": [
+      "call-001",
+      "call-002",
+      "call-003",
+      "call-004"
+    ],
+    "evidence": [
+      {
+        "call_id": "call-001",
+        "tool": "search_mail",
+        "args": {
+          "query": "MS-2412-0067"
+        },
+        "result_excerpt": "{\"tool\": \"search_mail\", \"query\": \"MS-2412-0067\", \"results\": [{\"id\": \"mail_1003\", \"from\": \"고객C <customer-c@example.com>\", \"received_at\": \"2026-12-18T11:20:00+09:00\", \"subject\": \"요금이 두 번 결제된 것 같아요 (주문 MS-2412-0067)\", \"body\": \"같은 금액이 두 번 청구된 것 같습니다. 확인하고 환불해 주세요.\"}], \"results_note\": \"결과가 길어 일부만 표시\"}"
+      },
+      {
+        "call_id": "call-002",
+        "tool": "search_logs",
+        "args": {
+          "query": "MS-2412-0067"
+        },
+        "result_excerpt": "{\"tool\": \"search_logs\", \"query\": \"MS-2412-0067\", \"matches\": 1, \"results\": [{\"ts\": \"2026-12-18T11:22:48+09:00\", \"level\": \"WARN\", \"service\": \"payments\", \"message\": \"duplicate charge suspected order=MS-2412-0067 amount=29000 status=500 upstream=ledger\", \"ref\": \"dlv_67bb01\"}], \"results_note\": \"결과가 길어 일부만 표시\"}"
+      },
+      {
+        "call_id": "call-003",
+        "tool": "get_webhook_deliveries",
+        "args": {
+          "order_id": "MS-2412-0067"
+        },
+        "result_excerpt": "{\"tool\": \"get_webhook_deliveries\", \"order_id\": \"MS-2412-0067\", \"deliveries\": [{\"delivery_id\": \"dlv_67bb01\", \"attempt\": 1, \"at\": \"2026-12-18T11:22:48+09:00\", \"endpoint\": \"/webhook/payments/charge\", \"status\": 500, \"error\": \"ledger write timeout (응답 유실 가능)\"}], \"deliveries_note\": \"결과가 길어 일부만 표시\"}"
+      },
+      {
+        "call_id": "call-004",
+        "tool": "lookup_runbook",
+        "args": {
+          "symptom": "payment_duplicate_charge"
+        },
+        "result_excerpt": "{\"tool\": \"lookup_runbook\", \"symptom\": \"payment_duplicate_charge\", \"runbook\": {\"title\": \"중복 결제 의심\", \"steps\": [\"ledger 에서 동일 주문·동일 금액 중복 승인 여부 확인\", \"중복이면 승인 취소(환불) 1건 — 금액이 나가는 작업이라 반드시 승인\", \"고객에게 처리 결과 안내\"], \"external_effect\": \"환불은 금액이 나가는 작업이다. 승인 후 실행.\"}}"
+      }
+    ],
+    "tool_calls": [
+      "call-001",
+      "call-002",
+      "call-003",
+      "call-004"
+    ],
+    "model": "offline-planner"
+  },
+  "validation": {
+    "ok": true,
+    "needs_info": false,
+    "reasons": [],
+    "verified_claims": 2,
+    "evidence_count": 4
+  },
+  "draft": {
+    "draft_kind": "customer_reply",
+    "title": "고객 회신 초안 · 주문 MS-2412-0067",
+    "body": "안녕하세요, 주문 MS-2412-0067 건 확인 중입니다.\n\n말씀하신 중복 결제 여부를 원장에서 확인하고 있습니다. 확인되는 즉시 처리 결과를 안내드리겠습니다.\n확인에 30분 정도 걸릴 수 있습니다.\n\n— 서프스트래티지 운영",
+    "risk": "external",
+    "action_kind": "customer_reply",
+    "basis": "- 고객이 중복 결제를 문의함 (근거: call-001)\n- 결제 시도가 ledger write timeout(500)으로 응답 유실됨 (근거: call-003, call-002)"
+  },
+  "gate": {
+    "severity": 42,
+    "threshold": 40,
+    "digest_floor": 20,
+    "shift": "day",
+    "shift_label": "주간 근무 (07:00-15:00)",
+    "external_action": true,
+    "decision": "approval",
+    "reason": "심각도 42 ≥ 임계값 40 · 외부 영향 행동(customer_reply) → 승인 필요",
+    "notification": {
+      "plan": "now",
+      "channel": "app_push"
+    },
+    "severity_parts": {
+      "base": 18,
+      "customers": 5,
+      "revenue": 9,
+      "scope": 0,
+      "duration": 0,
+      "recurrence": 0,
+      "customer_waiting": 10
+    },
+    "action_kind": "customer_reply"
+  },
+  "approval": {
+    "decision": "reject",
+    "by": "user",
+    "note": "환불은 내가 원장 보고 직접 판단할게"
+  },
+  "action": null,
+  "notification": {
+    "plan": "now",
+    "channel": "app_push"
+  },
+  "status": "rejected",
+  "trace": [
+    {
+      "step": "INGEST",
+      "at": "2026-12-18T11:30:00+09:00",
+      "event": "e04",
+      "kind": "customer_inquiry",
+      "shift": "day (주간 근무 (07:00-15:00))",
+      "detail": "이벤트 수신 · mail · order_id=MS-2412-0067, channel=email, customer_waiting=True"
+    },
+    {
+      "step": "TRIAGE",
+      "at": "2026-12-18T11:30:00+09:00",
+      "decision": "new",
+      "reason": "INC-0001 신규 사건",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "INVESTIGATE",
+      "at": "2026-12-18T11:30:00+09:00",
+      "agent": "deep-agents",
+      "root_cause": "ledger 응답 유실로 승인 여부가 불확실 — 중복 결제 여부는 원장 확인이 필요",
+      "confidence": 0.72,
+      "tool_calls": [
+        "call-001",
+        "call-002",
+        "call-003",
+        "call-004"
+      ],
+      "detail": "search_mail({\"query\": \"MS-2412-0067\"}) · search_logs({\"query\": \"MS-2412-0067\"}) · get_webhook_deliveries({\"order_id\": \"MS-2412-0067\"}) · lookup_runbook({\"symptom\": \"payment_duplicate_charge\"})"
+    },
+    {
+      "step": "VALIDATE",
+      "at": "2026-12-18T11:30:00+09:00",
+      "ok": true,
+      "reasons": [],
+      "detail": "근거 4건 · 검증된 주장 2건"
+    },
+    {
+      "step": "DRAFT",
+      "at": "2026-12-18T11:30:00+09:00",
+      "kind": "customer_reply",
+      "risk": "external",
+      "title": "고객 회신 초안 · 주문 MS-2412-0067"
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-18T11:30:00+09:00",
+      "decision": "approval",
+      "severity": 42,
+      "threshold": 40,
+      "reason": "심각도 42 ≥ 임계값 40 · 외부 영향 행동(customer_reply) → 승인 필요",
+      "severity_parts": {
+        "base": 18,
+        "customers": 5,
+        "revenue": 9,
+        "scope": 0,
+        "duration": 0,
+        "recurrence": 0,
+        "customer_waiting": 10
+      }
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-18T11:30:00+09:00",
+      "decision": "approval_response",
+      "reason": "사용자 응답: reject",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "RECORD",
+      "at": "2026-12-18T11:30:00+09:00",
+      "status": "rejected"
+    }
+  ],
+  "summary": "INC-0001 · customer_inquiry · 심각도 42/40(주간 근무 (07:00-15:00)) · rejected",
+  "recorded_at": "2026-12-17T22:59:35+09:00"
+}

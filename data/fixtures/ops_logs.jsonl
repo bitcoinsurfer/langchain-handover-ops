@@ -1,0 +1,19 @@
+{"ts": "2026-12-13T23:28:02+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0031 attempt=1", "ref": "dlv_31aa01"}
+{"ts": "2026-12-13T23:29:40+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0031 attempt=2", "ref": "dlv_31aa02"}
+{"ts": "2026-12-13T23:31:10+09:00", "level": "ERROR", "service": "payments", "message": "retry queue exhausted (max_attempts=2) manual replay required order=MS-2412-0031", "ref": "dlv_31aa02"}
+{"ts": "2026-12-14T02:50:00+09:00", "level": "INFO", "service": "deploy", "message": "payments-service v2.15.0 rolled out (commit a71d0f2)", "ref": "deploy-2026-12-14"}
+{"ts": "2026-12-14T03:31:12+09:00", "level": "ERROR", "service": "gateway", "message": "GET /api/v1/subscribe status=503 error_rate=0.62 upstream=payments-service", "ref": "gw_20261214T0331"}
+{"ts": "2026-12-14T03:34:40+09:00", "level": "ERROR", "service": "gateway", "message": "all payments endpoints failing status=503 scope=all_orders", "ref": "gw_20261214T0334"}
+{"ts": "2026-12-14T03:36:05+09:00", "level": "ERROR", "service": "payments", "message": "healthcheck failed: ledger service unavailable (5xx from sql pool)", "ref": "gw_20261214T0334"}
+{"ts": "2026-12-17T13:58:20+09:00", "level": "INFO", "service": "deploy", "message": "payments-service v2.14.1 rolled out (commit 9f3c1ab)", "ref": "deploy-2026-12-17"}
+{"ts": "2026-12-17T14:02:11+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0041 attempt=1", "ref": "dlv_7f21aa"}
+{"ts": "2026-12-17T14:03:02+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0041 attempt=2", "ref": "dlv_7f21ab"}
+{"ts": "2026-12-17T14:05:44+09:00", "level": "ERROR", "service": "payments", "message": "retry queue exhausted (max_attempts=2) manual replay required order=MS-2412-0041", "ref": "dlv_7f21ab"}
+{"ts": "2026-12-18T09:38:12+09:00", "level": "WARN", "service": "web", "message": "signup page 500 internal_error (5xx) page=/signup", "ref": "web_20261218"}
+{"ts": "2026-12-18T09:40:30+09:00", "level": "INFO", "service": "web", "message": "web-service v2.13.4 hotfix rolled out (commit 4be71d2) signup 200 OK", "ref": "web_20261218"}
+{"ts": "2026-12-18T11:22:48+09:00", "level": "WARN", "service": "payments", "message": "duplicate charge suspected order=MS-2412-0067 amount=29000 status=500 upstream=ledger", "ref": "dlv_67bb01"}
+{"ts": "2026-12-19T16:38:10+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0072 attempt=1", "ref": "dlv_72cc01"}
+{"ts": "2026-12-19T16:39:02+09:00", "level": "WARN", "service": "payments", "message": "webhook delivery failed status=504 endpoint=/webhook/payments/subscription order=MS-2412-0072 attempt=2", "ref": "dlv_72cc02"}
+{"ts": "2026-12-19T16:40:41+09:00", "level": "ERROR", "service": "payments", "message": "retry queue exhausted (max_attempts=2) manual replay required order=MS-2412-0072", "ref": "dlv_72cc02"}
+{"ts": "2026-12-19T20:00:03+09:00", "level": "ERROR", "service": "scheduler", "message": "job daily_report_export failed: TRUNCATED (log rotated at 20:00:00, tail unavailable)", "ref": "job_20261219"}
+{"ts": "2026-12-19T20:00:01+09:00", "level": "INFO", "service": "scheduler", "message": "log rotation completed, previous job logs archived", "ref": "job_20261219"}

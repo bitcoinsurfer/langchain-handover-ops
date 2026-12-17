@@ -1,0 +1,119 @@
+{
+  "run_id": "s03-e03",
+  "scenario_id": "s03",
+  "now": "2026-12-18T10:10:00+09:00",
+  "profile_id": "shift_3_2",
+  "event": {
+    "id": "e03",
+    "kind": "deploy_failure",
+    "source": "deploy-watcher",
+    "received_at": "2026-12-18T10:10:00+09:00",
+    "dedup_key": "deploy:web:4be71d2",
+    "payload": {
+      "commit": "4be71d2",
+      "service": "web",
+      "scope": "signup"
+    },
+    "severity_inputs": {
+      "customers_affected": 0,
+      "revenue_at_risk_krw": 0,
+      "error_scope": "internal",
+      "duration_min": 0
+    },
+    "note": "모니터링이 09:45 해결된 사건을 다시 감지"
+  },
+  "shift": {
+    "label": "주간 근무 (07:00-15:00)",
+    "start": "07:00",
+    "end": "15:00",
+    "notify_threshold": 40,
+    "digest_floor": 20,
+    "urgent_threshold": 85,
+    "channels": [
+      "app_push"
+    ],
+    "urgent_channel": "phone_call",
+    "name": "day",
+    "profile_id": "shift_3_2",
+    "profile_label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "starts_at": "2026-12-18T07:00:00+09:00",
+    "ends_at": "2026-12-18T15:00:00+09:00",
+    "handover_at": "2026-12-19T07:00:00+09:00",
+    "handover_label": "야간→주간 인계 브리핑"
+  },
+  "incident": {
+    "id": "INC-0009",
+    "dedup_key": "deploy:web:4be71d2",
+    "kind": "deploy_failure",
+    "status": "resolved",
+    "opened_at": "2026-12-18T09:38:00+09:00",
+    "updated_at": "2026-12-18T10:10:00+09:00",
+    "closed_at": "2026-12-18T09:45:00+09:00",
+    "event_ids": [
+      "e00"
+    ],
+    "occurrences": 1,
+    "notification_count": 1,
+    "last_notified_at": "2026-12-18T09:38:00+09:00",
+    "drafts": [],
+    "actions": [
+      {
+        "at": "2026-12-18T09:42:00+09:00",
+        "kind": "rollback_deploy"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-18T09:45:00+09:00",
+        "type": "resolved",
+        "detail": "핫픽스 배포로 해결"
+      },
+      {
+        "at": "2026-12-18T10:10:00+09:00",
+        "type": "run_end",
+        "detail": "s03-e03 → silent: INC-0009 는 0.4시간 전 해결됨 · 새 근거 없음 → 개입하지 않음"
+      }
+    ]
+  },
+  "triage": {
+    "decision": "already_resolved",
+    "reason": "INC-0009 는 0.4시간 전 해결됨 · 새 근거 없음 → 개입하지 않음",
+    "evidence": [
+      "incident:INC-0009"
+    ]
+  },
+  "investigation": null,
+  "validation": null,
+  "draft": null,
+  "gate": null,
+  "approval": null,
+  "action": null,
+  "notification": null,
+  "status": "silent",
+  "trace": [
+    {
+      "step": "INGEST",
+      "at": "2026-12-18T10:10:00+09:00",
+      "event": "e03",
+      "kind": "deploy_failure",
+      "shift": "day (주간 근무 (07:00-15:00))",
+      "detail": "이벤트 수신 · deploy-watcher · commit=4be71d2, service=web, scope=signup"
+    },
+    {
+      "step": "TRIAGE",
+      "at": "2026-12-18T10:10:00+09:00",
+      "decision": "already_resolved",
+      "reason": "INC-0009 해결 후 재수신, 새 근거 없음",
+      "evidence": [
+        "incident:INC-0009"
+      ]
+    },
+    {
+      "step": "RECORD",
+      "at": "2026-12-18T10:10:00+09:00",
+      "status": "silent"
+    }
+  ],
+  "summary": "INC-0009 · deploy_failure · 심각도 -/-(-) · silent",
+  "recorded_at": "2026-12-17T22:59:35+09:00"
+}

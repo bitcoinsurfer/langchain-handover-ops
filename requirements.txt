@@ -1,0 +1,5 @@
+langgraph>=1.0
+langchain>=1.0
+langchain-core>=1.0
+deepagents>=0.7
+pytest>=8.0

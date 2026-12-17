@@ -1,0 +1,248 @@
+{
+  "run_id": "s05-e05",
+  "scenario_id": "s05",
+  "now": "2026-12-19T20:10:00+09:00",
+  "profile_id": "shift_3_2",
+  "event": {
+    "id": "e05",
+    "kind": "scheduled_job_failure",
+    "source": "scheduler",
+    "received_at": "2026-12-19T20:10:00+09:00",
+    "dedup_key": "job:daily_report_export:2026-12-19",
+    "payload": {
+      "job": "daily_report_export",
+      "run_at": "2026-12-19T20:00:00+09:00"
+    },
+    "severity_inputs": {
+      "customers_affected": 0,
+      "revenue_at_risk_krw": 0,
+      "error_scope": "internal",
+      "duration_min": 10
+    },
+    "note": "로그 로테이션으로 실패 상세 유실"
+  },
+  "shift": {
+    "label": "중간 근무 (15:00-23:00)",
+    "start": "15:00",
+    "end": "23:00",
+    "notify_threshold": 60,
+    "digest_floor": 30,
+    "urgent_threshold": 85,
+    "channels": [
+      "app_push"
+    ],
+    "urgent_channel": "phone_call",
+    "name": "evening",
+    "profile_id": "shift_3_2",
+    "profile_label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "starts_at": "2026-12-19T15:00:00+09:00",
+    "ends_at": "2026-12-19T23:00:00+09:00",
+    "handover_at": "2026-12-20T07:00:00+09:00",
+    "handover_label": "야간→주간 인계 브리핑"
+  },
+  "incident": {
+    "id": "INC-0001",
+    "dedup_key": "job:daily_report_export:2026-12-19",
+    "kind": "scheduled_job_failure",
+    "status": "open",
+    "opened_at": "2026-12-19T20:10:00+09:00",
+    "updated_at": "2026-12-19T20:10:00+09:00",
+    "closed_at": null,
+    "event_ids": [
+      "e05"
+    ],
+    "occurrences": 1,
+    "notification_count": 1,
+    "last_notified_at": "2026-12-19T20:10:00+09:00",
+    "drafts": [],
+    "actions": [],
+    "timeline": [
+      {
+        "at": "2026-12-19T20:10:00+09:00",
+        "type": "opened",
+        "detail": "scheduled_job_failure 사건으로 열림 (이벤트 e05)"
+      },
+      {
+        "at": "2026-12-19T20:10:00+09:00",
+        "type": "run_end",
+        "detail": "s05-e05 → held: 같은 건 없음 → INC-0001 신규 등록"
+      }
+    ],
+    "signature": "892d2dfc81bb"
+  },
+  "triage": {
+    "decision": "new",
+    "reason": "같은 건 없음 → INC-0001 신규 등록",
+    "evidence": [
+      "incident:INC-0001"
+    ]
+  },
+  "investigation": {
+    "root_cause": "원인 미확인 — 로그 로테이션으로 작업 실패 상세가 유실됨",
+    "confidence": 0.3,
+    "claims": [
+      {
+        "text": "실패 로그가 잘려(TRUNCATED) 상세를 볼 수 없음",
+        "evidence": [
+          "call-001"
+        ]
+      }
+    ],
+    "missing_info": [
+      "job_error_detail"
+    ],
+    "next_question": "daily_report_export 실패 상세를 archived 로그에서 열어 확인할까요?",
+    "recommended_action": {
+      "kind": "request_log_detail",
+      "params": {
+        "job": "daily_report_export"
+      }
+    },
+    "tool_calls_used": [
+      "call-001",
+      "call-002"
+    ],
+    "evidence": [
+      {
+        "call_id": "call-001",
+        "tool": "search_logs",
+        "args": {
+          "query": "daily_report_export"
+        },
+        "result_excerpt": "{\"tool\": \"search_logs\", \"query\": \"daily_report_export\", \"matches\": 1, \"results\": [{\"ts\": \"2026-12-19T20:00:03+09:00\", \"level\": \"ERROR\", \"service\": \"scheduler\", \"message\": \"job daily_report_export failed: TRUNCATED (log rotated at 20:00:00, tail unavailable)\", \"ref\": \"job_20261219\"}], \"results_note\": \"결과가 길어 일부만 표시\"}"
+      },
+      {
+        "call_id": "call-002",
+        "tool": "lookup_runbook",
+        "args": {
+          "symptom": "scheduled_job_failed"
+        },
+        "result_excerpt": "{\"tool\": \"lookup_runbook\", \"symptom\": \"scheduled_job_failed\", \"runbook\": {\"title\": \"예약 작업 실패\", \"steps\": [\"실패 상세 로그 확인 (로그 로테이션으로 유실 시 보관 아카이브 확인)\", \"재실행이 안전한지 확인 (외부 전송·정산 작업이면 중복 실행 주의)\", \"안전하면 재실행, 아니면 다음 주기까지 대기\"], \"external_effect\": \"작업 성격에 따라 다르다. 외부 전송이면 승인 후 실행.\"}}"
+      }
+    ],
+    "tool_calls": [
+      "call-001",
+      "call-002"
+    ],
+    "model": "offline-planner"
+  },
+  "validation": {
+    "ok": false,
+    "needs_info": true,
+    "reasons": [
+      "빠진 정보: job_error_detail",
+      "confidence 0.3 < 0.6"
+    ],
+    "verified_claims": 1,
+    "evidence_count": 2
+  },
+  "draft": {
+    "draft_kind": "question",
+    "title": "확인 질문 (실행 보류)",
+    "body": "daily_report_export 실패 상세를 archived 로그에서 열어 확인할까요?",
+    "risk": "internal",
+    "action_kind": "request_log_detail",
+    "basis": "- 실패 로그가 잘려(TRUNCATED) 상세를 볼 수 없음 (근거: call-001)"
+  },
+  "gate": {
+    "severity": 31,
+    "threshold": 60,
+    "digest_floor": 30,
+    "shift": "evening",
+    "shift_label": "중간 근무 (15:00-23:00)",
+    "external_action": false,
+    "decision": "hold",
+    "reason": "근거 부족: 빠진 정보: job_error_detail; confidence 0.3 < 0.6",
+    "notification": {
+      "plan": "now",
+      "channel": "app_push"
+    },
+    "severity_parts": {
+      "base": 30,
+      "customers": 0,
+      "revenue": 0,
+      "scope": 0,
+      "duration": 1,
+      "recurrence": 0
+    },
+    "action_kind": "request_log_detail"
+  },
+  "approval": null,
+  "action": null,
+  "notification": {
+    "plan": "now",
+    "channel": "app_push"
+  },
+  "status": "held",
+  "trace": [
+    {
+      "step": "INGEST",
+      "at": "2026-12-19T20:10:00+09:00",
+      "event": "e05",
+      "kind": "scheduled_job_failure",
+      "shift": "evening (중간 근무 (15:00-23:00))",
+      "detail": "이벤트 수신 · scheduler · job=daily_report_export, run_at=2026-12-19T20:00:00+09:00"
+    },
+    {
+      "step": "TRIAGE",
+      "at": "2026-12-19T20:10:00+09:00",
+      "decision": "new",
+      "reason": "INC-0001 신규 사건",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "INVESTIGATE",
+      "at": "2026-12-19T20:10:00+09:00",
+      "agent": "deep-agents",
+      "root_cause": "원인 미확인 — 로그 로테이션으로 작업 실패 상세가 유실됨",
+      "confidence": 0.3,
+      "tool_calls": [
+        "call-001",
+        "call-002"
+      ],
+      "detail": "search_logs({\"query\": \"daily_report_export\"}) · lookup_runbook({\"symptom\": \"scheduled_job_failed\"})"
+    },
+    {
+      "step": "VALIDATE",
+      "at": "2026-12-19T20:10:00+09:00",
+      "ok": false,
+      "reasons": [
+        "빠진 정보: job_error_detail",
+        "confidence 0.3 < 0.6"
+      ],
+      "detail": "근거 2건 · 검증된 주장 1건"
+    },
+    {
+      "step": "DRAFT",
+      "at": "2026-12-19T20:10:00+09:00",
+      "kind": "question",
+      "risk": "internal",
+      "title": "확인 질문 (실행 보류)"
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-19T20:10:00+09:00",
+      "decision": "hold",
+      "severity": 31,
+      "threshold": 60,
+      "reason": "근거 부족: 빠진 정보: job_error_detail; confidence 0.3 < 0.6",
+      "severity_parts": {
+        "base": 30,
+        "customers": 0,
+        "revenue": 0,
+        "scope": 0,
+        "duration": 1,
+        "recurrence": 0
+      }
+    },
+    {
+      "step": "RECORD",
+      "at": "2026-12-19T20:10:00+09:00",
+      "status": "held"
+    }
+  ],
+  "summary": "INC-0001 · scheduled_job_failure · 심각도 31/60(중간 근무 (15:00-23:00)) · held",
+  "recorded_at": "2026-12-17T22:59:35+09:00"
+}

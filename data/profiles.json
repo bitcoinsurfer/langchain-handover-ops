@@ -1,0 +1,122 @@
+{
+  "shift_3_2": {
+    "id": "shift_3_2",
+    "label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "description": "본업이 3조2교대 보안 근무. 근무 중에는 화면을 볼 수 없어 교대별로 알림 기준을 올려 쓴다.",
+    "cycle": ["day", "day", "evening", "evening", "night", "night", "off", "off"],
+    "anchor": {"date": "2026-12-01", "index": 0},
+    "handover": {"at": "07:00", "label": "야간→주간 인계 브리핑"},
+    "shifts": {
+      "day": {
+        "label": "주간 근무 (07:00-15:00)",
+        "start": "07:00",
+        "end": "15:00",
+        "notify_threshold": 40,
+        "digest_floor": 20,
+        "urgent_threshold": 85,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "evening": {
+        "label": "중간 근무 (15:00-23:00)",
+        "start": "15:00",
+        "end": "23:00",
+        "notify_threshold": 60,
+        "digest_floor": 30,
+        "urgent_threshold": 85,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "night": {
+        "label": "야간 근무 (23:00-07:00)",
+        "start": "23:00",
+        "end": "07:00",
+        "notify_threshold": 70,
+        "digest_floor": 35,
+        "urgent_threshold": 85,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "off": {
+        "label": "휴무",
+        "start": "00:00",
+        "end": "23:59",
+        "notify_threshold": 50,
+        "digest_floor": 25,
+        "urgent_threshold": 80,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      }
+    }
+  },
+  "shift_2": {
+    "id": "shift_2",
+    "label": "2교대 (주 07-19 / 야 19-07)",
+    "description": "2교대 근무로 바뀐 경우. 야간 임계값이 3조2교대보다 더 높다.",
+    "cycle": ["day", "day", "night", "night", "off", "off"],
+    "anchor": {"date": "2026-12-01", "index": 0},
+    "handover": {"at": "07:00", "label": "야간→주간 인계 브리핑"},
+    "shifts": {
+      "day": {
+        "label": "주간 근무 (07:00-19:00)",
+        "start": "07:00",
+        "end": "19:00",
+        "notify_threshold": 45,
+        "digest_floor": 25,
+        "urgent_threshold": 88,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "night": {
+        "label": "야간 근무 (19:00-07:00)",
+        "start": "19:00",
+        "end": "07:00",
+        "notify_threshold": 75,
+        "digest_floor": 40,
+        "urgent_threshold": 88,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "off": {
+        "label": "휴무",
+        "start": "00:00",
+        "end": "23:59",
+        "notify_threshold": 50,
+        "digest_floor": 25,
+        "urgent_threshold": 80,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      }
+    }
+  },
+  "day_office": {
+    "id": "day_office",
+    "label": "주간 사무직 (09:00-18:00)",
+    "description": "교대가 없는 경우. 낮 시간대 기준으로 바로 알림.",
+    "cycle": ["day"],
+    "anchor": {"date": "2026-12-01", "index": 0},
+    "handover": {"at": "18:00", "label": "퇴근 인계"},
+    "shifts": {
+      "day": {
+        "label": "근무 시간 (09:00-18:00)",
+        "start": "09:00",
+        "end": "18:00",
+        "notify_threshold": 40,
+        "digest_floor": 20,
+        "urgent_threshold": 85,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      },
+      "off": {
+        "label": "업무 시간 외",
+        "start": "18:00",
+        "end": "09:00",
+        "notify_threshold": 55,
+        "digest_floor": 25,
+        "urgent_threshold": 85,
+        "channels": ["app_push"],
+        "urgent_channel": "phone_call"
+      }
+    }
+  }
+}

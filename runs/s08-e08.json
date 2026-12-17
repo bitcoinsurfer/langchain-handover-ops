@@ -1,0 +1,307 @@
+{
+  "run_id": "s08-e08",
+  "scenario_id": "s08",
+  "now": "2026-12-14T03:40:00+09:00",
+  "profile_id": "shift_3_2",
+  "event": {
+    "id": "e08",
+    "kind": "deploy_failure",
+    "source": "gateway-alert",
+    "received_at": "2026-12-14T03:40:00+09:00",
+    "dedup_key": "deploy:payments:v2.15.0",
+    "payload": {
+      "service": "payments",
+      "commit": "a71d0f2",
+      "scope": "all_orders"
+    },
+    "severity_inputs": {
+      "customers_affected": 120,
+      "revenue_at_risk_krw": 1200000,
+      "error_scope": "all_orders",
+      "duration_min": 25
+    },
+    "note": "결제 API 전면 503"
+  },
+  "shift": {
+    "label": "야간 근무 (23:00-07:00)",
+    "start": "23:00",
+    "end": "07:00",
+    "notify_threshold": 70,
+    "digest_floor": 35,
+    "urgent_threshold": 85,
+    "channels": [
+      "app_push"
+    ],
+    "urgent_channel": "phone_call",
+    "name": "night",
+    "profile_id": "shift_3_2",
+    "profile_label": "3조2교대 (주 07-15 / 중 15-23 / 야 23-07)",
+    "starts_at": "2026-12-13T23:00:00+09:00",
+    "ends_at": "2026-12-14T07:00:00+09:00",
+    "handover_at": "2026-12-14T07:00:00+09:00",
+    "handover_label": "야간→주간 인계 브리핑"
+  },
+  "incident": {
+    "id": "INC-0001",
+    "dedup_key": "deploy:payments:v2.15.0",
+    "kind": "deploy_failure",
+    "status": "resolved",
+    "opened_at": "2026-12-14T03:40:00+09:00",
+    "updated_at": "2026-12-14T03:40:00+09:00",
+    "closed_at": "2026-12-14T03:40:00+09:00",
+    "event_ids": [
+      "e08"
+    ],
+    "occurrences": 1,
+    "notification_count": 1,
+    "last_notified_at": "2026-12-14T03:40:00+09:00",
+    "drafts": [
+      {
+        "at": "2026-12-14T03:40:00+09:00",
+        "title": "배포 롤백 · 운영자 안내문",
+        "kind": "operator_notice",
+        "status": "executed"
+      }
+    ],
+    "actions": [
+      {
+        "at": "2026-12-14T03:40:00+09:00",
+        "kind": "rollback_deploy",
+        "path": "var/outbox/s08-e08-rollback_deploy.json",
+        "approved_by": "user"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-14T03:40:00+09:00",
+        "type": "opened",
+        "detail": "deploy_failure 사건으로 열림 (이벤트 e08)"
+      },
+      {
+        "at": "2026-12-14T03:40:00+09:00",
+        "type": "action",
+        "detail": "rollback_deploy 실행 (s08-e08-rollback_deploy.json)"
+      },
+      {
+        "at": "2026-12-14T03:40:00+09:00",
+        "type": "run_end",
+        "detail": "s08-e08 → acted: 같은 건 없음 → INC-0001 신규 등록"
+      }
+    ],
+    "signature": "f76ab944f279"
+  },
+  "triage": {
+    "decision": "new",
+    "reason": "같은 건 없음 → INC-0001 신규 등록",
+    "evidence": [
+      "incident:INC-0001"
+    ]
+  },
+  "investigation": {
+    "root_cause": "v2.15.0 배포 후 결제 API 전면 503 (ledger sql pool 축소 영향) — 직전 정상 버전으로 롤백 필요",
+    "confidence": 0.9,
+    "claims": [
+      {
+        "text": "결제 엔드포인트 전면 503, 에러율 0.62, 영향 범위 all_orders",
+        "evidence": [
+          "call-001"
+        ]
+      },
+      {
+        "text": "장애 직전 v2.15.0 배포 커밋이 확인됨",
+        "evidence": [
+          "call-002"
+        ]
+      }
+    ],
+    "missing_info": [],
+    "recommended_action": {
+      "kind": "rollback_deploy",
+      "params": {
+        "service": "payments",
+        "from_sha": "a71d0f2",
+        "to_sha": "b21f7c9"
+      }
+    },
+    "tool_calls_used": [
+      "call-001",
+      "call-002",
+      "call-003"
+    ],
+    "evidence": [
+      {
+        "call_id": "call-001",
+        "tool": "search_logs",
+        "args": {
+          "query": "payments"
+        },
+        "result_excerpt": "{\"tool\": \"search_logs\", \"query\": \"payments\", \"matches\": 15, \"results\": [{\"ts\": \"2026-12-13T23:31:10+09:00\", \"level\": \"ERROR\", \"service\": \"payments\", \"message\": \"retry queue exhausted (max_attempts=2) manual replay required order=MS-2412-0031\", \"ref\": \"dlv_31aa02\"}, {\"ts\": \"2026-12-14T03:31:12+09:00\", \"level\": \"ERROR\", \"service\": \"gateway\", \"message\": \"GET /api/v1/subscribe status=503 error_rate=0."
+      },
+      {
+        "call_id": "call-002",
+        "tool": "list_recent_commits",
+        "args": {
+          "since": "2026-12-14T00:40:00+09:00"
+        },
+        "result_excerpt": "{\"tool\": \"list_recent_commits\", \"since\": \"2026-12-14T00:40:00+09:00\", \"results\": [{\"sha\": \"a71d0f2\", \"at\": \"2026-12-14T02:50:00+09:00\", \"author\": \"ops-bot\", \"service\": \"payments\", \"previous_sha\": \"b21f7c9\", \"message\": \"payments: v2.15.0 release (ledger rewrite, sql pool 4 -> 2)\"}, {\"sha\": \"9f3c1ab\", \"at\": \"2026-12-17T13:55:02+09:00\", \"author\": \"ops-bot\", \"service\": \"payments\", \"previous_sha\": \"b21"
+      },
+      {
+        "call_id": "call-003",
+        "tool": "lookup_runbook",
+        "args": {
+          "symptom": "deploy_rollback"
+        },
+        "result_excerpt": "{\"tool\": \"lookup_runbook\", \"symptom\": \"deploy_rollback\", \"runbook\": {\"title\": \"배포 후 전면 5xx — 직전 정상 버전으로 롤백\", \"steps\": [\"게이트웨이 에러율·영향 범위(scope) 확인\", \"직전 정상 커밋 확인 (배포 직전 sha)\", \"rollback 명령 실행 후 health check 3회\", \"고객 공지 필요 여부 판단 (영향 지속 10분 이상이면 공지)\"], \"external_effect\": \"서비스 전체에 영향을 준다. 승인 후 실행.\"}}"
+      }
+    ],
+    "tool_calls": [
+      "call-001",
+      "call-002",
+      "call-003"
+    ],
+    "model": "offline-planner"
+  },
+  "validation": {
+    "ok": true,
+    "needs_info": false,
+    "reasons": [],
+    "verified_claims": 2,
+    "evidence_count": 3
+  },
+  "draft": {
+    "draft_kind": "operator_notice",
+    "title": "배포 롤백 · 운영자 안내문",
+    "body": "■ 결제 API 전면 장애 대응 (운영자용)\n판단: v2.15.0 배포 후 결제 API 전면 503 (ledger sql pool 축소 영향) — 직전 정상 버전으로 롤백 필요\n\n1) 롤백: payments-service → 이전 정상 버전\n   commands: deploy rollback payments --to b21f7c9\n2) health check 3회 (30초 간격) 후 에러율 확인\n3) 고객 공지 필요 여부 판단 (영향 10분 이상이면 공지)\n\n근거:\n- 결제 엔드포인트 전면 503, 에러율 0.62, 영향 범위 all_orders (근거: call-001)\n- 장애 직전 v2.15.0 배포 커밋이 확인됨 (근거: call-002)",
+    "risk": "external",
+    "action_kind": "rollback_deploy",
+    "basis": "- 결제 엔드포인트 전면 503, 에러율 0.62, 영향 범위 all_orders (근거: call-001)\n- 장애 직전 v2.15.0 배포 커밋이 확인됨 (근거: call-002)",
+    "paired_command": "deploy rollback payments --to b21f7c9"
+  },
+  "gate": {
+    "severity": 100,
+    "threshold": 70,
+    "digest_floor": 35,
+    "shift": "night",
+    "shift_label": "야간 근무 (23:00-07:00)",
+    "external_action": true,
+    "decision": "approval",
+    "reason": "심각도 100 ≥ 임계값 70 · 외부 영향 행동(rollback_deploy) → 승인 필요",
+    "notification": {
+      "plan": "now",
+      "channel": "phone_call"
+    },
+    "severity_parts": {
+      "base": 40,
+      "customers": 25,
+      "revenue": 15,
+      "scope": 18,
+      "duration": 2,
+      "recurrence": 0
+    },
+    "action_kind": "rollback_deploy"
+  },
+  "approval": {
+    "decision": "approve",
+    "by": "user",
+    "note": "롤백 바로 해"
+  },
+  "action": {
+    "executed": true,
+    "kind": "rollback_deploy",
+    "path": "var/outbox/s08-e08-rollback_deploy.json",
+    "approved_by": "user",
+    "order_id": ""
+  },
+  "notification": {
+    "plan": "now",
+    "channel": "phone_call"
+  },
+  "status": "acted",
+  "trace": [
+    {
+      "step": "INGEST",
+      "at": "2026-12-14T03:40:00+09:00",
+      "event": "e08",
+      "kind": "deploy_failure",
+      "shift": "night (야간 근무 (23:00-07:00))",
+      "detail": "이벤트 수신 · gateway-alert · service=payments, commit=a71d0f2, scope=all_orders"
+    },
+    {
+      "step": "TRIAGE",
+      "at": "2026-12-14T03:40:00+09:00",
+      "decision": "new",
+      "reason": "INC-0001 신규 사건",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "INVESTIGATE",
+      "at": "2026-12-14T03:40:00+09:00",
+      "agent": "deep-agents",
+      "root_cause": "v2.15.0 배포 후 결제 API 전면 503 (ledger sql pool 축소 영향) — 직전 정상 버전으로 롤백 필요",
+      "confidence": 0.9,
+      "tool_calls": [
+        "call-001",
+        "call-002",
+        "call-003"
+      ],
+      "detail": "search_logs({\"query\": \"payments\"}) · list_recent_commits({\"since\": \"2026-12-14T00:40:00+09:00\"}) · lookup_runbook({\"symptom\": \"deploy_rollback\"})"
+    },
+    {
+      "step": "VALIDATE",
+      "at": "2026-12-14T03:40:00+09:00",
+      "ok": true,
+      "reasons": [],
+      "detail": "근거 3건 · 검증된 주장 2건"
+    },
+    {
+      "step": "DRAFT",
+      "at": "2026-12-14T03:40:00+09:00",
+      "kind": "operator_notice",
+      "risk": "external",
+      "title": "배포 롤백 · 운영자 안내문"
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-14T03:40:00+09:00",
+      "decision": "approval",
+      "severity": 100,
+      "threshold": 70,
+      "reason": "심각도 100 ≥ 임계값 70 · 외부 영향 행동(rollback_deploy) → 승인 필요",
+      "severity_parts": {
+        "base": 40,
+        "customers": 25,
+        "revenue": 15,
+        "scope": 18,
+        "duration": 2,
+        "recurrence": 0
+      }
+    },
+    {
+      "step": "GATE",
+      "at": "2026-12-14T03:40:00+09:00",
+      "decision": "approval_response",
+      "reason": "사용자 응답: approve",
+      "evidence": [
+        "incident:INC-0001"
+      ]
+    },
+    {
+      "step": "ACT",
+      "at": "2026-12-14T03:40:00+09:00",
+      "action": "rollback_deploy",
+      "executed": true,
+      "evidence": [
+        "outbox:s08-e08-rollback_deploy.json"
+      ]
+    },
+    {
+      "step": "RECORD",
+      "at": "2026-12-14T03:40:00+09:00",
+      "status": "acted"
+    }
+  ],
+  "summary": "INC-0001 · deploy_failure · 심각도 100/70(야간 근무 (23:00-07:00)) · acted",
+  "recorded_at": "2026-12-17T22:59:35+09:00"
+}
