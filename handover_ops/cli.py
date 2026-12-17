@@ -13,8 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-from pathlib import Path
 from typing import Any
 
 from handover_ops.graph import run_scenario
@@ -55,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--table", action="store_true", help="실행 기록 표 출력")
     p.add_argument("--state-dir", default="var", help="사건·알림·outbox 저장 위치")
     p.add_argument("--runs-dir", default="runs", help="추적 기록 저장 위치")
-    p.add_argument("--reset", action="store_true", help="시작 전에 상태/기록을 비운다")
+    p.add_argument("--reset", action="store_true", help="시작 전에 상태/기록을 비운다(--all 은 기본 적용)")
     p.add_argument("--json", action="store_true", help="요약을 JSON 으로도 출력")
     args = p.parse_args(argv)
 
@@ -71,10 +69,12 @@ def main(argv: list[str] | None = None) -> int:
         print(rec.table())
         return 0
 
-    if args.reset:
+    if args.reset or args.all:
+        # --all 은 "9건 전체를 다시 낸다"는 뜻이므로 항상 깨끗한 상태에서 시작한다.
+        # (색인은 run_id 로 upsert 되므로 겹치지도 않지만, 이전 실행에서 사라진
+        #  시나리오의 낡은 파일이 남지 않게 같이 비운다.)
         store.reset()
-        for pth in Path(args.runs_dir).glob("*"):
-            shutil.rmtree(pth) if pth.is_dir() else pth.unlink()
+        rec.reset()
 
     targets = SCENARIOS if args.all else [get(sid) for sid in args.scenario]
     if not targets:

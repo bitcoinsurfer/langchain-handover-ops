@@ -16,6 +16,7 @@
 | 항목 | 내용 |
 |---|---|
 | 사용자 | 본업이 **3조2교대**(주 07–15 / 중 15–23 / 야 23–07)인 1인 사업자 |
+| 운영 | 한국어 시장분석 유료 구독 서비스를 혼자 운영합니다(`marketsurfer.co.kr`). 이 저장소는 그 운영에서 겪은 사건 유형을 에이전트로 옮긴 것입니다. |
 | 목표 | 고객이 기다리는 시간 0 |
 | 선호 | 야간에는 **진짜 급한 것만** 알림 |
 | 이력 | 지난주에 놓친 사건 — 결제 웹훅 누락, 야간 배포 장애, 예약 작업 실패 |
@@ -75,6 +76,7 @@ base(사건 종류) + 고객 수 + 매출 위험 + 영향 범위 + 지속 시간
 ```
 
 예: `payment_webhook_gap`(30) + 고객 1명(5) + 매출 3.9만원(7) + 단일 주문(0) + 18분(1) + 대기 고객(10) = **53**
+(이 18분은 fixture의 모의 입력값입니다. 실측 시간이 아닙니다.)
 
 ### 3.3 GATE — 네 갈래
 
@@ -147,10 +149,12 @@ Deep Agents 의 반환값은 **주장(claim) + 근거(도구 호출 id)** 형태
 python3 -m venv .venv && source .venv/bin/activate     # 파이썬 3.12
 pip install -r requirements.txt
 
-# 1) 시험 (12개, 오프라인)
+# 1) 시험 (13개, 오프라인)
 pytest -q
 
 # 2) 8개 시나리오 전부 실행 + 실행 기록 표
+#    --all 은 항상 깨끗한 상태에서 시작한다(var/state·var/outbox·runs/ 초기화).
+#    몇 번을 다시 돌려도 runs/index.jsonl 은 9행 그대로다(색인은 run_id 기준 upsert).
 python -m handover_ops.cli --all
 
 # 3) 하나만
@@ -183,7 +187,7 @@ python -m handover_ops.cli --table
 | `var/state/notifications.jsonl` | 실제로 띄운/이월한 알림 기록 |
 | `var/outbox/*.json` | 승인 후 실행한 행동(모의 — 바깥으로 나가지 않음) |
 | `runs/<run>.json` | 추적 기록: 입력·조사 근거·도구 호출·판단·행동·보류 사유 |
-| `runs/index.jsonl` | 실행 요약 표 |
+| `runs/index.jsonl` | 실행 요약 표(행 1개 = `run_id` 1개, 재실행 시 교체) |
 
 `runs/<run>.json` 의 `trace` 는 단계별로 남는다.
 `INGEST → TRIAGE → INVESTIGATE → VALIDATE → DRAFT → GATE → (APPROVAL) → ACT → RECORD`

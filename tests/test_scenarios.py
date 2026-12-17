@@ -161,6 +161,26 @@ def test_runs_offline_without_api_key(monkeypatch, tmp_path):
     assert out["investigation"]["model"] == "offline-planner"
 
 
+def test_index_does_not_grow_when_scenarios_rerun(tmp_path):
+    """색인 회귀 시험 — 같은 실행을 두 번 돌려도 index.jsonl 이 늘지 않는다.
+
+    (수정 전: runs/index.jsonl 이 9 → 18 → 27행으로 누적됐다.)
+    """
+    store = Store(tmp_path / "var")
+    rec = Recorder(tmp_path / "runs")
+    for _ in range(2):
+        for scenario in SCENARIOS:
+            store.reset()
+            run_scenario(scenario, store=store, recorder=rec)
+    rows = [json.loads(line) for line in (tmp_path / "runs" / "index.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) == 9
+    assert len({r["run_id"] for r in rows}) == 9
+    assert [r["run_id"] for r in rows] == [
+        "s01-e01", "s02-e02", "s03-e03", "s04-e04", "s05-e05", "s06-e06a", "s06-e06b", "s07-e07", "s08-e08",
+    ]
+    assert len(list((tmp_path / "runs").glob("*.json"))) == 9
+
+
 def test_all_scenarios_are_runnable(tmp_path):
     for scenario in SCENARIOS:
         outs = _run(scenario, tmp_path / scenario["id"])

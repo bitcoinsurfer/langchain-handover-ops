@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -55,34 +56,60 @@ class Recorder:
         path = self.root / f"{run_id}.json"
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        with (self.root / "index.jsonl").open("a", encoding="utf-8") as f:
-            f.write(
-                json.dumps(
-                    {
-                        "run_id": run_id,
-                        "scenario_id": state.get("scenario_id"),
-                        "at": state.get("now"),
-                        "incident": incident.get("id"),
-                        "status": state.get("status"),
-                        "severity": gate.get("severity"),
-                        "threshold": gate.get("threshold"),
-                        "shift": gate.get("shift"),
-                        "decision": gate.get("decision"),
-                        "notification": (state.get("notification") or {}).get("plan"),
-                        "summary": summary,
-                        "path": str(path),
-                    },
-                    ensure_ascii=False,
-                )
-                + "\n"
-            )
+        # 색인은 run_id 기준 upsert 다. 같은 실행을 다시 돌려도 줄이 늘지 않고
+        # (9건 → 9건), 위치와 순서는 처음 기록한 그대로 둔다.
+        row = {
+            "run_id": run_id,
+            "scenario_id": state.get("scenario_id"),
+            "at": state.get("now"),
+            "incident": incident.get("id"),
+            "status": state.get("status"),
+            "severity": gate.get("severity"),
+            "threshold": gate.get("threshold"),
+            "shift": gate.get("shift"),
+            "decision": gate.get("decision"),
+            "notification": (state.get("notification") or {}).get("plan"),
+            "summary": summary,
+            "path": str(path),
+        }
+        self._upsert_index(row)
         return {"path": str(path), "summary": summary}
 
-    def table(self) -> str:
+    def _read_index(self) -> list[dict[str, Any]]:
         index = self.root / "index.jsonl"
         if not index.exists():
+            return []
+        return [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def _upsert_index(self, row: dict[str, Any]) -> None:
+        rows = self._read_index()
+        for i, existing in enumerate(rows):
+            if existing.get("run_id") == row["run_id"]:
+                rows[i] = row
+                break
+        else:
+            rows.append(row)
+        index = self.root / "index.jsonl"
+        index.write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8"
+        )
+
+    def reset(self) -> None:
+        """추적 기록을 비운다(runs/*.json, runs/index.jsonl). 남의 파일은 건드리지 않는다."""
+        index = self.root / "index.jsonl"
+        if index.exists():
+            index.unlink()
+        for pth in self.root.glob("*.json"):
+            if pth.is_file():
+                pth.unlink()
+        for pth in self.root.iterdir():
+            if pth.is_dir() and not pth.is_symlink():
+                shutil.rmtree(pth)
+
+    def table(self) -> str:
+        rows = self._read_index()
+        if not rows:
             return "(기록 없음)"
-        rows = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines() if line.strip()]
         head = "| run | 시나리오 | 사건 | 심각도/임계값 | 교대 | 판정 | 알림 | 상태 |"
         sep = "|---|---|---|---|---|---|---|---|"
         body = [

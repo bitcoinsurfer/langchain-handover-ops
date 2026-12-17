@@ -65,7 +65,7 @@ def main() -> None:
         details.append("\n".join(lines))
 
     doc = [
-        "# 실행 기록 8건 (자동 생성)",
+        f"# 실행 기록 {len(files)}건 (자동 생성)",
         "",
         "`python -m handover_ops.cli --all` 로 재현한 결과를 `scripts/make_records_doc.py` 가 정리한 문서다.",
         "설명서 7쪽(실행 기록 요약)에 그대로 붙일 수 있다.",
