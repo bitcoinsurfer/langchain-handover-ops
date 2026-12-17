@@ -6,3 +6,4 @@ var/
 .demo/
 .proto/
 .pdfbuild/
+.videobuild/

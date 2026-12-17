@@ -194,6 +194,17 @@ python -m handover_ops.cli --table
 
 ---
 
+## 6-1. 제출물(산출물)
+
+| 파일 | 내용 | 확인한 값 |
+|---|---|---|
+| `docs/인계하는_비서_10쪽_설명서.pdf` | 10쪽 설명서(A4). `python3 scripts/build_pdf.py` 로 재생성 | 10쪽 · 잘림 0건 · 금지 표현 0건 |
+| `docs/handover_ops_demo.mp4` | 3분 이내 데모 영상. `python3 scripts/build_video.py` 로 재생성 | 135초 · 1920x1080 · 30fps · 한국어 내레이션 |
+| `docs/영상_나레이션_타임라인.md` | 장면별 시작 시각·자막·내레이션(자동 생성) | 영상과 같은 값 |
+| `docs/execution-records.md` | 실행 기록 9건 요약·상세(자동 생성) | `--all` 결과와 일치 |
+
+영상과 설명서의 숫자는 전부 `runs/*.json` 실행 기록에서 가져온 값이다. 화면에 없는 숫자를 자막으로 만들지 않는다.
+
 ## 7. 실제 모델로 바꾸기 / LangSmith
 
 기본값은 **오프라인 결정론 플래너**(`HANDOVER_MODEL` 없음)라 API 키가 필요 없다.
