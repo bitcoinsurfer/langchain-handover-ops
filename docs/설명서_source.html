@@ -253,6 +253,7 @@
   <div class="cover-foot">
     운영자는 유사투자자문업자이며 투자자문업자가 아니다. 이 에이전트는 회원 문의·운영 사건을 다루는 도구이고, 개별 종목 매수·매도 판단이나 개인 상담을 하지 않는다.
     (근거: 2026-11-09 금융감독원 유사투자자문업 신고 수리) · 문서·화면의 데이터는 전부 모의 데이터이며 외부 발송은 없다.
+    <br>소스 저장소(공개): <span class="mono">https://github.com/bitcoinsurfer/langchain-handover-ops</span>
   </div>
 </section>
 
@@ -731,6 +732,7 @@ pip install -r requirements.txt
 pytest -q                          # 13 passed
 python -m handover_ops.cli --all   # 시나리오 9건 + 기록 표 (항상 깨끗한 상태에서 시작)
 python -m handover_ops.cli --table # 표만 다시 보기</pre>
+    <p class="foot-note">저장소(공개): <span class="mono">https://github.com/bitcoinsurfer/langchain-handover-ops</span> — 위 순서대로 돌리면 같은 9건이 그대로 나온다. 실행 기록 5건 이상 요건은 <span class="mono">runs/s01~s08</span> 9건과 <span class="mono">docs/execution-records.md</span>로 충족한다.</p>
     <p class="foot-note">산출물: <span class="mono">runs/&lt;run&gt;.json</span>(단계별 trace) · <span class="mono">var/state/incidents.json</span> · <span class="mono">var/state/notifications.jsonl</span> · <span class="mono">var/outbox/*.json</span>.
     다음 단계는 실도구 연결(읽기부터), 승인 카드의 앱 화면 렌더, 원인 사슬 추적, 07:00 인계 브리핑 문서 자동 생성이다.</p>
   </div>
